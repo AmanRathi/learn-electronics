@@ -126,6 +126,20 @@ canvas { display: block; width: 100%; height: 220px; }
 .heat div { height: 100%; background: var(--danger); }
 #power-caption { min-height: 7em; text-align: left; }
 
+/* The moving picture of fields and force */
+.tabs { margin: 0 0 1rem; }
+.controls button[aria-pressed="true"] { background: var(--copper); color: var(--page); }
+#fields-caption { min-height: 7em; text-align: left; }
+#fields-demo svg { margin-bottom: 1rem; }
+#fields-demo .electric { stroke-width: 2; }
+.force { fill: none; stroke: var(--danger); stroke-width: 5; stroke-linecap: round; }
+.north { fill: var(--danger); }
+.south { fill: #3d8fb8; }
+.sign.dot { stroke-width: 9; stroke-linecap: round; }
+.grab-area { fill: transparent; }
+.draggable { cursor: grab; touch-action: none; }
+svg .magnet-letter { fill: var(--page); font-size: 28px; font-weight: 700; }
+
 /* Pictures */
 svg { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 auto; }
 .next { margin-top: 1.5rem; }
@@ -179,6 +193,8 @@ svg .on-copper { fill: var(--page); font-size: 15px; font-weight: 600; }
 @media (max-width: 36rem) {
   .pair:has(text) { grid-template-columns: minmax(0, 1fr); }
   figure { padding: 1rem; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; }
+  .tabs button { min-width: 0; margin: 0; padding: 0.5rem 0; line-height: 1.3; }
 }
 
 /* Touch screens: bigger targets for fingers. */

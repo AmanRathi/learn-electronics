@@ -629,6 +629,28 @@
   <p>The tiny electric fields inside atoms are always there. The push along the whole wire is only there when I connect a battery. When electrons flow, a magnetic field appears too. Electric and magnetic fields together are called the <b>electromagnetic field</b>.</p>
   <p>I can see this in real life: a compass needle moves when it's close to a wire with enough current. Electromagnets and motors work this way too.</p>
 
+  <h3>What do these fields do to a charge?</h3>
+  <ul>
+    <li><b>An electric field</b> pushes a charge, even when the charge is still.</li>
+    <li><b>A magnetic field</b> pushes a charge only when it is moving. The push is sideways.</li>
+  </ul>
+  <p>Together, these pushes are called the <b>electromagnetic force</b>. Try all three here:</p>
+  <figure id="fields-demo">
+    <div class="controls tabs">
+      <button type="button" data-tab="0">Electric field</button>
+      <button type="button" data-tab="1">Magnetic field</button>
+      <button type="button" data-tab="2">Force on a wire</button>
+    </div>
+    <svg viewBox="0 0 360 300" role="img" aria-label="Moving picture of the field or force chosen above. The words below describe it."></svg>
+    <div class="controls">
+      <label for="fields-slider" id="fields-slider-label"><b>Charge in the middle: +6</b></label>
+      <input type="range" id="fields-slider" min="-10" max="10" step="1" value="6">
+      <button type="button" id="fields-swap" hidden>Swap magnets</button>
+    </div>
+    <p id="fields-caption" aria-live="polite"></p>
+  </figure>
+  <p>The sideways push on a wire is what spins a <b>motor</b>.</p>
+
   <h3>Can I feel the magnetic field if I touch a wire?</h3>
   <p>No. The magnetic field around a normal wire is weak. Also, magnets don't pull on my body the way they pull on iron.</p>
   <p>An <b>electric shock</b> is different. It happens when current flows through my body, because I have become part of the loop.</p>
@@ -1409,6 +1431,7 @@
     list.append(item);
   }
 </script>
+<script src="fields.js"></script>
 <script src="ohms-law.js"></script>
 <script src="power-lines.js"></script>
 </body>
