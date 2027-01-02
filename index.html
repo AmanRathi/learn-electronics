@@ -8,7 +8,7 @@
 </head>
 <body>
 
-<!-- Pictures used in the notes. Place one with <use href="#bulb" x="100" y="80"/>.
+<!-- Reusable SVG symbols. Place with <use href="#bulb" x="100" y="80"/>.
      Add class="dim" or class="off" to a bulb to change its light. -->
 <svg width="0" height="0" class="parts" aria-hidden="true">
   <symbol id="battery" overflow="visible">
@@ -24,37 +24,304 @@
 </svg>
 
 <header>
-  <h1>My electronics notes</h1>
-  <p>What I learn, in my own words. I'm following the
-    <a href="https://electronics-101-six.vercel.app/closed-loop">Electronics 101</a> lessons.</p>
+  <div>
+    <h1>My electronics notes</h1>
+    <p>Reality-first notes from basics toward chips. Following
+      <a href="https://electronics-101-six.vercel.app/closed-loop">Electronics 101</a>.</p>
+  </div>
+  <button type="button" class="glossary-trigger" data-open-glossary>Glossary of terms</button>
 </header>
 
 <div class="layout">
 
-<!-- This list fills itself in from the lessons below. -->
+<!-- Auto-filled from each <article> below. -->
 <nav aria-label="Lessons"><ol id="lesson-list"></ol></nav>
 
 <main>
 
+<div class="legend" aria-label="Color legend for all diagrams">
+  <div class="legend-title">Color legend (same in every diagram)</div>
+  <span><i class="swatch pos"></i> Positive ion / + charge</span>
+  <span><i class="swatch neg"></i> Electron (−)</span>
+  <span><i class="swatch heat"></i> Heat / light</span>
+  <span><i class="swatch efield"></i> Electric field</span>
+  <span><i class="swatch mfield"></i> Magnetic field</span>
+  <span><i class="swatch force"></i> Force / heat loss</span>
+</div>
+
 <!--
   TO ADD A LESSON
-  Copy this block, paste it below the last lesson, and give it a new id.
+  Copy this block, paste it after Lesson 5 (or after the last lesson), and give it a new id.
 
-  <article id="lesson-2">
-    <h2>Lesson 2: Title</h2>
-    <p class="date">1 January 2027</p>
+  <article id="lesson-6">
+    <p class="kicker">Lesson 6</p>
+    <h2>Title</h2>
+    <p class="date">Date</p>
 
-    <h3>A question or idea</h3>
-    <p>What I understood.</p>
+    <h3>Question</h3>
+    <p>Direct explanation.</p>
   </article>
 -->
 
 <article id="lesson-1">
-  <h2>Lesson 1: The closed loop</h2>
-  <p class="date">30 December 2026</p>
-  <p class="starter">Starter notes by Claude, from my questions. I can change anything.</p>
+  <p class="kicker">Lesson 1</p>
+  <h2>Charge, atoms, and materials</h2>
+  <p class="date">Core DC path</p>
 
-  <p class="key">Electricity needs a full loop to flow.</p>
+  <p class="key">Electricity happens when charged particles—usually electrons—move through a material.</p>
+
+  <h3>What is inside an atom?</h3>
+  <p>Everything is made of atoms. Three particles matter here:</p>
+  <ul>
+    <li><b>Protons</b> sit in the centre (the <b>nucleus</b>). They have a positive charge (+).</li>
+    <li><b>Neutrons</b> also sit in the nucleus. They have no charge.</li>
+    <li><b>Electrons</b> surround the nucleus. They have a negative charge (−).</li>
+  </ul>
+  <p><b>Charge</b> is a built-in + or − tag on tiny particles—you can't hold it by itself (just like mass). Opposite charges (+ and −) pull together; like charges (+ and +, or − and −) push apart.</p>
+  <p>A single charge creates an invisible push-or-pull zone around itself called an <b>electric field</b>. Put a second charge inside that zone, and it feels the actual push or pull—that's the <b>electric force</b>.</p>
+  <figure>
+    <svg viewBox="0 0 320 200" aria-hidden="true">
+      <circle class="orbit" cx="110" cy="100" r="82"/>
+      <circle class="neutron" cx="124" cy="86" r="15"/>
+      <circle class="neutron" cx="96" cy="114" r="15"/>
+      <circle class="proton" cx="96" cy="86" r="15"/>
+      <circle class="proton" cx="124" cy="114" r="15"/>
+      <path class="sign" d="M89 86H103M96 79V93M117 114H131M124 107V121"/>
+      <circle class="electron" cx="52" cy="42" r="11"/>
+      <circle class="electron" cx="168" cy="158" r="11"/>
+      <path class="sign" d="M46 42H58M162 158H174"/>
+      <path class="pointer" d="M140 82L212 58M140 114H212M181 158H212"/>
+      <text x="218" y="63">Neutron (0)</text>
+      <text x="218" y="119">Proton (+)</text>
+      <text x="218" y="163">Electron (−)</text>
+    </svg>
+    <p>A counting diagram of an atom. Real atoms are far too small to see.</p>
+  </figure>
+
+  <h3>Why don't electrons fall into the nucleus?</h3>
+  <p>Electrons do not orbit like planets. They can only sit in certain allowed layers around the nucleus, called <b>shells</b>, spread out like a fuzzy cloud. Flat rings are only a simple diagram for counting how many electrons sit in each shell. The outermost shell is the <b>valence shell</b>.</p>
+  <figure>
+    <svg viewBox="0 0 220 180" aria-hidden="true">
+      <radialGradient id="cloud">
+        <stop class="cloud" offset="0.18" stop-opacity="0.58"/>
+        <stop class="cloud" offset="1" stop-opacity="0"/>
+      </radialGradient>
+      <circle fill="url(#cloud)" cx="110" cy="90" r="82"/>
+      <circle class="proton" cx="110" cy="90" r="17"/>
+      <path class="sign" d="M102 90H118M110 82V98"/>
+    </svg>
+    <p>Closer to reality: an electron spreads out as a fuzzy cloud around the nucleus.</p>
+  </figure>
+
+  <h3>What is an ion?</h3>
+  <p>A neutral atom has equal numbers of protons and electrons. If it loses or gains electrons, the + and − no longer balance and it becomes an <b>ion</b>. When a copper atom (29 protons, 29 electrons) loses its outer electron, what stays behind is a positive copper ion (<b>Cu⁺</b>: 29 protons, 28 electrons).</p>
+  <figure class="pair">
+    <div>
+      <svg viewBox="0 0 220 150" aria-hidden="true">
+        <circle class="orbit" cx="90" cy="75" r="58"/>
+        <circle class="neutron" cx="90" cy="75" r="17"/><text class="soft" x="90" y="80" text-anchor="middle" style="font-weight:700">Cu</text>
+        <circle class="electron" cx="148" cy="75" r="8"/><path class="sign" d="M144 75H152"/>
+      </svg>
+      <p>Neutral copper atom (29+, 29−).</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 220 150" aria-hidden="true">
+        <circle class="orbit" cx="90" cy="75" r="58"/>
+        <circle class="proton" cx="90" cy="75" r="17"/><text class="on-copper" x="90" y="80" text-anchor="middle">Cu⁺</text>
+        <circle class="electron" cx="174" cy="75" r="8"/><path class="sign" d="M170 75H178"/>
+        <path class="pointer" d="M186 75H200"/><path class="elec-arrow" d="M198 69L209 75L198 81Z"/>
+      </svg>
+      <p>Copper ion (Cu⁺, net +1) after losing 1 electron.</p>
+    </div>
+  </figure>
+
+  <h3>Conductors, insulators, and semiconductors</h3>
+  <p><b>Conductivity</b> is how easily charge moves through a material. It depends on how tightly atoms hold their valence electrons when packed into a solid.</p>
+  <ul>
+    <li><b>Conductors (e.g. copper, aluminium):</b> Copper has shells <code>2, 8, 18, 1</code>. Its single valence electron is held loosely, so in solid copper it leaves its atom and wanders as a <b>free electron</b>. The heavy <b>Cu⁺ ions</b> stay locked in place; only the free electrons flow.</li>
+    <li><b>Insulators (e.g. plastic, rubber, glass, sulfur):</b> Neighbouring atoms share their outer electrons tightly, locking them in place. Almost no free electrons exist—only an extreme push (like lightning through air) can rip them loose.</li>
+    <li><b>Semiconductors (e.g. silicon):</b> Pure silicon (shells <code>2, 8, 4</code>) sits between the two. In a solid crystal, each silicon atom shares its 4 outer electrons with 4 neighbours, leaving very few free electrons.</li>
+  </ul>
+  <figure class="three">
+    <div>
+      <svg viewBox="0 0 180 140" aria-hidden="true">
+        <rect class="house" x="4" y="6" width="172" height="128" rx="10"/>
+        <circle class="proton" cx="38" cy="38" r="15"/><text class="on-copper" x="38" y="43" text-anchor="middle">Cu⁺</text>
+        <circle class="proton" cx="90" cy="38" r="15"/><text class="on-copper" x="90" y="43" text-anchor="middle">Cu⁺</text>
+        <circle class="proton" cx="142" cy="38" r="15"/><text class="on-copper" x="142" y="43" text-anchor="middle">Cu⁺</text>
+        <circle class="proton" cx="38" cy="102" r="15"/><text class="on-copper" x="38" y="107" text-anchor="middle">Cu⁺</text>
+        <circle class="proton" cx="90" cy="102" r="15"/><text class="on-copper" x="90" y="107" text-anchor="middle">Cu⁺</text>
+        <circle class="proton" cx="142" cy="102" r="15"/><text class="on-copper" x="142" y="107" text-anchor="middle">Cu⁺</text>
+        <circle class="electron" cx="26" cy="70" r="7"/><path class="elec-arrow" d="M37 64L49 70L37 76Z"/>
+        <circle class="electron" cx="84" cy="70" r="7"/><path class="elec-arrow" d="M95 64L107 70L95 76Z"/>
+        <circle class="electron" cx="142" cy="70" r="7"/><path class="elec-arrow" d="M153 64L165 70L153 76Z"/>
+      </svg>
+      <p><b>Conductor (Copper)</b><br>Free electrons drift between fixed Cu⁺ ions.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 180 140" aria-hidden="true">
+        <rect class="house" x="4" y="6" width="172" height="128" rx="10"/>
+        <line class="bond" x1="38" y1="38" x2="142" y2="38"/>
+        <line class="bond" x1="38" y1="102" x2="142" y2="102"/>
+        <line class="bond" x1="38" y1="38" x2="38" y2="102"/>
+        <line class="bond" x1="90" y1="38" x2="90" y2="102"/>
+        <line class="bond" x1="142" y1="38" x2="142" y2="102"/>
+        <circle class="electron" cx="60" cy="38" r="4.2"/><circle class="electron" cx="68" cy="38" r="4.2"/>
+        <circle class="electron" cx="112" cy="38" r="4.2"/><circle class="electron" cx="120" cy="38" r="4.2"/>
+        <circle class="electron" cx="60" cy="102" r="4.2"/><circle class="electron" cx="68" cy="102" r="4.2"/>
+        <circle class="electron" cx="112" cy="102" r="4.2"/><circle class="electron" cx="120" cy="102" r="4.2"/>
+        <circle class="electron" cx="38" cy="66" r="4.2"/><circle class="electron" cx="38" cy="74" r="4.2"/>
+        <circle class="electron" cx="90" cy="66" r="4.2"/><circle class="electron" cx="90" cy="74" r="4.2"/>
+        <circle class="electron" cx="142" cy="66" r="4.2"/><circle class="electron" cx="142" cy="74" r="4.2"/>
+        <circle class="neutron" cx="38" cy="38" r="14"/>
+        <circle class="neutron" cx="90" cy="38" r="14"/>
+        <circle class="neutron" cx="142" cy="38" r="14"/>
+        <circle class="neutron" cx="38" cy="102" r="14"/>
+        <circle class="neutron" cx="90" cy="102" r="14"/>
+        <circle class="neutron" cx="142" cy="102" r="14"/>
+      </svg>
+      <p><b>Insulator (e.g. plastic)</b><br>Electrons are tightly locked in bonds.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 180 140" aria-hidden="true">
+        <rect class="house" x="4" y="6" width="172" height="128" rx="10"/>
+        <line class="bond" x1="90" y1="70" x2="90" y2="24"/>
+        <line class="bond" x1="90" y1="70" x2="90" y2="116"/>
+        <line class="bond" x1="90" y1="70" x2="34" y2="70"/>
+        <line class="bond" x1="90" y1="70" x2="146" y2="70"/>
+        <circle class="electron" cx="84" cy="45" r="4.2"/><circle class="electron" cx="96" cy="45" r="4.2"/>
+        <circle class="electron" cx="84" cy="95" r="4.2"/><circle class="electron" cx="96" cy="95" r="4.2"/>
+        <circle class="electron" cx="58" cy="64" r="4.2"/><circle class="electron" cx="58" cy="76" r="4.2"/>
+        <circle class="electron" cx="122" cy="64" r="4.2"/><circle class="electron" cx="122" cy="76" r="4.2"/>
+        <circle class="neutron" cx="90" cy="70" r="15" style="stroke:var(--ink);stroke-width:2.5"/><text x="90" y="75" text-anchor="middle" style="font-size:14px;font-weight:700">Si</text>
+        <circle class="neutron" cx="90" cy="24" r="13"/><text class="soft" x="90" y="29" text-anchor="middle">Si</text>
+        <circle class="neutron" cx="90" cy="116" r="13"/><text class="soft" x="90" y="121" text-anchor="middle">Si</text>
+        <circle class="neutron" cx="34" cy="70" r="13"/><text class="soft" x="34" y="75" text-anchor="middle">Si</text>
+        <circle class="neutron" cx="146" cy="70" r="13"/><text class="soft" x="146" y="75" text-anchor="middle">Si</text>
+      </svg>
+      <p><b>Semiconductor (Silicon crystal)</b><br>Each neutral Si shares 4 electrons with 4 neighbours.</p>
+    </div>
+  </figure>
+
+  <h3>Why silicon makes computer chips possible</h3>
+  <p>Pure silicon carries electricity poorly, which sounds useless—until we engineer it in two ways:</p>
+  <ul>
+    <li><b>Doping:</b> swapping a tiny number of silicon atoms with atoms that have 5 outer electrons (extra free electrons) or 3 outer electrons (empty spots called holes that act like moving + charges).</li>
+    <li><b>Electric-field control:</b> a <b>transistor</b> uses a tiny voltage on a nearby metal plate to switch a strip of silicon between blocking current and letting it flow.</li>
+  </ul>
+  <p>Computer chips pack billions of these tiny switches onto a single piece of silicon.</p>
+  <p><i>Spelling note:</i> <b>silicon</b> is the hard semiconductor crystal used in chips. <b>Silicone</b> is a rubbery polymer insulator.</p>
+
+  <h3>Quick rule of thumb for outer-shell counts</h3>
+  <figure class="three">
+    <div>
+      <svg viewBox="0 0 140 140" aria-hidden="true">
+        <circle class="orbit" cx="70" cy="70" r="24"/>
+        <circle class="orbit" cx="70" cy="70" r="42"/>
+        <circle class="orbit" cx="70" cy="70" r="60"/>
+        <circle class="proton" cx="70" cy="70" r="11"/>
+        <circle class="shell small" cx="70" cy="70" r="24" pathLength="2"/>
+        <circle class="shell small" cx="70" cy="70" r="42" pathLength="8"/>
+        <circle class="electron" cx="70" cy="10" r="6.5"/>
+        <circle class="electron" cx="122" cy="100" r="6.5"/>
+        <circle class="electron" cx="18" cy="100" r="6.5"/>
+      </svg>
+      <p><b>Aluminium</b> (2, 8, <b>3</b>)<br>1–3: usually conductor</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 140 140" aria-hidden="true">
+        <circle class="orbit" cx="70" cy="70" r="24"/>
+        <circle class="orbit" cx="70" cy="70" r="42"/>
+        <circle class="orbit" cx="70" cy="70" r="60"/>
+        <circle class="proton" cx="70" cy="70" r="11"/>
+        <circle class="shell small" cx="70" cy="70" r="24" pathLength="2"/>
+        <circle class="shell small" cx="70" cy="70" r="42" pathLength="8"/>
+        <circle class="electron" cx="112" cy="28" r="6.5"/>
+        <circle class="electron" cx="112" cy="112" r="6.5"/>
+        <circle class="electron" cx="28" cy="112" r="6.5"/>
+        <circle class="electron" cx="28" cy="28" r="6.5"/>
+      </svg>
+      <p><b>Silicon</b> (2, 8, <b>4</b>)<br>4: often semiconductor</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 140 140" aria-hidden="true">
+        <circle class="orbit" cx="70" cy="70" r="24"/>
+        <circle class="orbit" cx="70" cy="70" r="42"/>
+        <circle class="orbit" cx="70" cy="70" r="60"/>
+        <circle class="proton" cx="70" cy="70" r="11"/>
+        <circle class="shell small" cx="70" cy="70" r="24" pathLength="2"/>
+        <circle class="shell small" cx="70" cy="70" r="42" pathLength="8"/>
+        <circle class="electron" cx="70" cy="10" r="6.5"/>
+        <circle class="electron" cx="122" cy="40" r="6.5"/>
+        <circle class="electron" cx="122" cy="100" r="6.5"/>
+        <circle class="electron" cx="70" cy="130" r="6.5"/>
+        <circle class="electron" cx="18" cy="100" r="6.5"/>
+        <circle class="electron" cx="18" cy="40" r="6.5"/>
+      </svg>
+      <p><b>Sulfur</b> (2, 8, <b>6</b>)<br>5+: usually insulator</p>
+    </div>
+  </figure>
+  <p>This is a rough guide, not an absolute rule—how atoms share their outer electrons in a solid is what actually decides.</p>
+</article>
+
+<article id="lesson-2">
+  <p class="kicker">Lesson 2</p>
+  <h2>Voltage, current, and closed loops</h2>
+  <p class="date">Core DC path</p>
+
+  <p class="key">A wire is already full of charge. A voltage creates an electric field; in a closed loop, that field drives current.</p>
+
+  <h3>Is there always charge inside a wire?</h3>
+  <p>Yes—even in a wire sitting in a drawer. The fixed copper ions (+) and free electrons (−) balance out, so the wire overall is <b>neutral</b>. Without a battery, free electrons drift randomly in all directions, so overall flow is zero.</p>
+  <figure class="pair">
+    <div>
+      <svg viewBox="0 0 220 100" aria-hidden="true">
+        <rect class="house" x="4" y="10" width="212" height="80" rx="10"/>
+        <circle class="electron" cx="30" cy="32" r="7"/><path class="pointer" d="M38 40L46 48"/><path class="elec-arrow" d="M40 50L52 53L49 41Z"/>
+        <circle class="electron" cx="100" cy="36" r="7"/><path class="pointer" d="M89 39L80 42"/><path class="elec-arrow" d="M78 36L69 45L82 47Z"/>
+        <circle class="electron" cx="132" cy="64" r="7"/><path class="pointer" d="M140 56L147 49"/><path class="elec-arrow" d="M152 53L155 41L143 44Z"/>
+        <circle class="electron" cx="190" cy="34" r="7"/><path class="pointer" d="M187 45L185 53"/><path class="elec-arrow" d="M179 52L181 65L190 56Z"/>
+        <circle class="electron" cx="62" cy="72" r="7"/><path class="pointer" d="M73 71L82 70"/><path class="elec-arrow" d="M82 76L92 69L80 64Z"/>
+      </svg>
+      <p>No voltage. Free electrons move randomly (0 A net current).</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 220 100" aria-hidden="true">
+        <rect class="house" x="18" y="10" width="184" height="80" rx="8"/>
+        <rect class="cell" x="4" y="10" width="14" height="80" rx="3"/><path class="sign" d="M8 50H14" style="stroke-width:2"/>
+        <rect class="copper-wire" x="202" y="10" width="14" height="80" rx="3"/><path class="sign" d="M206 50H212M209 47V53" style="stroke-width:2"/>
+        <path class="electric" d="M188 26H36"/><path class="electric-tip" d="M40 20L28 26L40 32Z"/>
+        <circle class="electron" cx="42" cy="52" r="7"/><path class="elec-arrow" d="M54 46L66 52L54 58Z"/>
+        <circle class="electron" cx="104" cy="52" r="7"/><path class="elec-arrow" d="M116 46L128 52L116 58Z"/>
+        <circle class="electron" cx="166" cy="52" r="7"/><path class="elec-arrow" d="M178 46L190 52L178 58Z"/>
+        <circle class="electron" cx="72" cy="74" r="7"/><path class="elec-arrow" d="M84 68L96 74L84 80Z"/>
+        <circle class="electron" cx="136" cy="74" r="7"/><path class="elec-arrow" d="M148 68L160 74L148 80Z"/>
+      </svg>
+      <p>With voltage (− left, + right): blue electric field points + → −; electrons drift − → +.</p>
+    </div>
+  </figure>
+
+  <h3>Voltage vs electric field (two related, different things)</h3>
+  <ul>
+    <li><b>Voltage (V)</b> is the <b>electrical push</b> between two points (strictly, how much energy each coulomb of charge gets: <b>1 V = 1 joule per coulomb</b>). A 9 V battery keeps its + end 9 V higher than its − end.</li>
+    <li><b>Electric field (V/m)</b> is the <b>invisible push-or-pull zone</b> inside the wire (or gap) created by that voltage. It's what actually pushes the electrons along.</li>
+  </ul>
+  <p>Keeping those separate matters later for chips: a MOSFET transistor turns on because of the <i>electric field</i> created by a gate voltage, even when almost no current flows into the gate.</p>
+
+  <h3>What is current (I)?</h3>
+  <p><b>Current</b> is how much charge flows past a spot every second. We bundle <code>6.24 × 10¹⁸</code> electrons into <b>1 coulomb (C)</b> so the numbers stay simple, and <b>1 amp (A)</b> = <b>1 coulomb passing per second</b>. Current is what you measure; amp is its unit (like distance and km). Smaller currents use <b>milliamps (mA)</b>: <code>1 A = 1,000 mA</code>.</p>
+  <p>Current means <b>any moving charge</b>:</p>
+  <ul>
+    <li>In metal wires, free <b>electrons</b> drift.</li>
+    <li>In salty water (including the human body), positive and negative <b>ions</b> drift in opposite directions.</li>
+  </ul>
+  <div class="warning">
+    <p><b>Danger: house electricity (230 V) can kill.</b> Never touch bare wiring or open a socket. Keep wet hands away from switches and plugs—wet skin has much lower resistance and lets more current flow through your heart and nerves.</p>
+    <p>Small batteries (AA, 9 V) are safe to touch with dry hands because their voltage is too low to drive harmful current through dry skin.</p>
+  </div>
+
+  <h3>Why must the loop be closed?</h3>
+  <p>Air is an insulator with almost no free electrons to move. If there is a gap anywhere in the loop, current stops everywhere at once—even though the battery's push (voltage) is still waiting across the gap.</p>
   <figure class="pair">
     <div>
       <svg viewBox="0 0 220 160" aria-hidden="true">
@@ -62,133 +329,68 @@
         <use href="#battery" x="40" y="84"/>
         <use href="#bulb" x="180" y="80"/>
       </svg>
-      <p>Full loop. The light is on.</p>
+      <p><b>Closed loop.</b> Voltage and current. Bulb lights up.</p>
     </div>
     <div>
-      <svg viewBox="0 0 220 160" aria-hidden="true">
-        <path class="wire" d="M40 46V20H180V60M180 100V140H132M88 140H40V114"/>
+      <svg viewBox="0 0 220 164" aria-hidden="true">
+        <path class="wire" d="M40 46V20H180V60M180 100V140H144M76 140H40V114"/>
         <use href="#battery" x="40" y="84"/>
         <use href="#bulb" class="off" x="180" y="80"/>
+        <text class="soft" x="110" y="145" text-anchor="middle">air gap</text>
       </svg>
-      <p>Gap in the loop. The light is off.</p>
+      <p><b>Open loop.</b> Voltage is still across the gap, but current is 0 A.</p>
     </div>
   </figure>
+  <p>Always connect a <b>load</b> (like a bulb or resistor) between + and −. A bare wire connecting + straight to − is a <b>short circuit</b>: very low resistance causes a dangerously high current.</p>
 
-  <p><a href="#broken-loop">Why does a gap turn the light off?</a></p>
-
-  <h3>What does I = V ÷ R mean?</h3>
-  <p>Think of water in a pipe.</p>
+  <h3>How fast does electricity turn on a bulb?</h3>
+  <p>Two completely different speeds are involved:</p>
   <ul>
-    <li><b>V</b> is the push.</li>
-    <li><b>R</b> is how narrow the pipe is.</li>
-    <li><b>I</b> is how much water flows.</li>
+    <li><b>The electric field</b> travels along the circuit close to the speed of light.</li>
+    <li><b>Each individual electron</b> drifts slowly—typically less than <b>1 mm per second</b> in a normal DC circuit.</li>
   </ul>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 110" aria-hidden="true">
-        <path class="water" d="M0 18H220V92H0Z"/>
-        <path class="wire" d="M0 18H220M0 92H220"/>
-        <path class="arrow" d="M52 29L70 38L52 47Z"/>
-        <path class="arrow" d="M112 29L130 38L112 47Z"/>
-        <path class="arrow" d="M172 29L190 38L172 47Z"/>
-        <path class="arrow" d="M52 63L70 72L52 81Z"/>
-        <path class="arrow" d="M112 63L130 72L112 81Z"/>
-        <path class="arrow" d="M172 63L190 72L172 81Z"/>
-      </svg>
-      <p>Wide pipe. Lots of water flows.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 110" aria-hidden="true">
-        <path class="water" d="M0 18H50L80 44H220V66H80L50 92H0Z"/>
-        <path class="wire" d="M0 18H50L80 44H220M0 92H50L80 66H220"/>
-        <path class="arrow" d="M142 46L160 55L142 64Z"/>
-      </svg>
-      <p>Narrow pipe. Only a little flows.</p>
-    </div>
-  </figure>
-
-  <p>More push, more flow. Narrower pipe, less flow.</p>
-
-  <h3>Does the battery fill up again when the current comes back?</h3>
-  <p>No. Current is like a delivery rider. It takes energy to the bulb, then comes back with nothing.</p>
+  <p>A light turns on immediately because the wire and bulb are <b>already full of free electrons</b>. When you close the switch, that push reaches the bulb almost instantly, so the electrons already inside the bulb start moving and heating it right away.</p>
   <figure>
-    <div>
-      <svg viewBox="0 0 320 200" aria-hidden="true">
-        <path class="wire" d="M50 72V40H270V90M270 130V180H50V140"/>
-        <use href="#battery" x="50" y="110"/><use href="#bulb" x="270" y="110"/>
-        <circle class="arrow" cx="95" cy="40" r="7"/><rect class="parcel" x="86" y="13" width="18" height="18"/><circle class="arrow" cx="150" cy="40" r="7"/><rect class="parcel" x="141" y="13" width="18" height="18"/>
-        <circle class="arrow" cx="120" cy="180" r="7"/><circle class="arrow" cx="175" cy="180" r="7"/>
-        <path class="arrow" d="M202 31L220 40L202 49Z"/>
-        <path class="arrow" d="M83 171L65 180L83 189Z"/>
-        <text x="152" y="68" text-anchor="middle">carrying energy</text>
-        <text x="152" y="162" text-anchor="middle">empty</text>
-      </svg>
-      <p>The yellow boxes are energy. The bulb uses them up.</p>
-    </div>
+    <svg viewBox="0 0 320 120" aria-hidden="true">
+      <path class="house" d="M60 36H314V68H60Z"/>
+      <path class="wire" d="M4 52H20L52 52H60"/><circle class="arrow" cx="20" cy="52" r="4"/><circle class="arrow" cx="52" cy="52" r="4"/>
+      <circle class="glass" cx="265" cy="52" r="32"/>
+      <path class="rays" d="M265 14V6M238 25L232 19M292 25L298 19M265 90V98M238 79L232 85M292 79L298 85"/>
+      <circle class="electron" cx="78" cy="52" r="6"/><path class="elec-arrow" d="M87 47L97 52L87 57Z"/>
+      <circle class="electron" cx="112" cy="52" r="6"/><path class="elec-arrow" d="M121 47L131 52L121 57Z"/>
+      <circle class="electron" cx="146" cy="52" r="6"/><path class="elec-arrow" d="M155 47L165 52L155 57Z"/>
+      <circle class="electron" cx="180" cy="52" r="6"/><path class="elec-arrow" d="M189 47L199 52L189 57Z"/>
+      <circle class="electron" cx="214" cy="52" r="6"/><path class="elec-arrow" d="M223 47L233 52L223 57Z"/>
+      <circle class="electron" cx="248" cy="52" r="6"/><path class="elec-arrow" d="M257 47L267 52L257 57Z"/>
+      <circle class="electron" cx="280" cy="52" r="6"/><path class="elec-arrow" d="M289 47L297 52L289 57Z"/>
+      <text class="soft" x="36" y="100" text-anchor="middle">switch</text>
+      <text class="soft" x="148" y="100" text-anchor="middle">wire already full of e⁻</text>
+      <text class="soft" x="265" y="114" text-anchor="middle">bulb filament</text>
+    </svg>
+    <p>Switch closed: electrons already inside the bulb start drifting immediately.</p>
   </figure>
 
-  <h3>Does the electricity in my house need a loop too?</h3>
-  <p>Yes. One wire brings it in. Another wire takes it back. A switch opens or closes the loop.</p>
-  <p>The two wires keep swapping jobs, because houses use <a href="#ac-dc">AC</a>.</p>
+  <div class="note">
+    <p><b>Which way does current point? (Read once, remember always)</b></p>
+    <p>Early scientists named the direction of current before electrons were discovered. So two conventions exist:</p>
+    <ul>
+      <li><b>Conventional current (+ to −):</b> used in circuit diagrams, chip specs, and right-hand rules.</li>
+      <li><b>Electron flow (− to +):</b> the actual direction negatively charged electrons drift inside wires.</li>
+    </ul>
+  </div>
   <figure class="pair">
     <div>
-      <svg viewBox="0 0 220 170" aria-hidden="true">
-        <path class="house" d="M60 162V70L135 14L210 70V162Z"/>
-        <path class="wire" d="M4 88H85H115M115 88H165V98M165 138V150H4"/>
-        <circle class="arrow" cx="85" cy="88" r="4"/><circle class="arrow" cx="115" cy="88" r="4"/>
-        <use href="#bulb" x="165" y="118"/>
-      </svg>
-      <p>Switch on. The loop is closed.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 170" aria-hidden="true">
-        <path class="house" d="M60 162V70L135 14L210 70V162Z"/>
-        <path class="wire" d="M4 88H85L108 66M115 88H165V98M165 138V150H4"/>
-        <circle class="arrow" cx="85" cy="88" r="4"/><circle class="arrow" cx="115" cy="88" r="4"/>
-        <use href="#bulb" class="off" x="165" y="118"/>
-      </svg>
-      <p>Switch off. The loop is open.</p>
-    </div>
-  </figure>
-
-  <h3>Can I keep adding lights to one loop?</h3>
-  <p>No. The lights share the battery's push. More lights means less push for each one, so they all get dim.</p>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 160" aria-hidden="true">
-        <path class="wire" d="M30 62V40H110M150 40H208V146H30V130"/>
-        <use href="#battery" x="30" y="100"/>
-        <use href="#bulb" transform="translate(130 40) rotate(90)"/>
-      </svg>
-      <p>One light. Bright.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 160" aria-hidden="true">
-        <path class="wire" d="M30 62V40H50M90 40H100M140 40H150M190 40H208V146H30V130"/>
-        <use href="#battery" x="30" y="100"/>
-        <use href="#bulb" class="dim" transform="translate(70 40) rotate(90)"/>
-        <use href="#bulb" class="dim" transform="translate(120 40) rotate(90)"/>
-        <use href="#bulb" class="dim" transform="translate(170 40) rotate(90)"/>
-      </svg>
-      <p>Three lights. All dim.</p>
-    </div>
-  </figure>
-
-  <h3>Which way does current go?</h3>
-  <p>In drawings, it goes from + to −. The tiny bits that really move, called electrons, go the other way. People chose the drawing direction before they knew about electrons.</p>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 160" aria-hidden="true">
+      <svg viewBox="0 0 220 156" aria-hidden="true">
         <path class="wire" d="M40 46V20H180V60M180 100V140H40V114"/>
         <use href="#battery" x="40" y="84"/>
         <use href="#bulb" x="180" y="80"/>
-        <path class="arrow" d="M102 11L120 20L102 29Z"/>
-        <path class="arrow" d="M118 131L100 140L118 149Z"/>
+        <path class="conv-arrow" d="M102 11L120 20L102 29Z"/>
+        <path class="conv-arrow" d="M118 131L100 140L118 149Z"/>
       </svg>
-      <p>What we draw: + to −</p>
+      <p><b>Conventional current:</b> + to − (used in schematics &amp; Bonus B)</p>
     </div>
     <div>
-      <svg viewBox="0 0 220 160" aria-hidden="true">
+      <svg viewBox="0 0 220 156" aria-hidden="true">
         <path class="wire" d="M40 46V20H180V60M180 100V140H40V114"/>
         <use href="#battery" x="40" y="84"/>
         <use href="#bulb" x="180" y="80"/>
@@ -196,575 +398,382 @@
         <circle class="electron" cx="150" cy="20" r="6"/>
         <circle class="electron" cx="70" cy="140" r="6"/>
         <circle class="electron" cx="95" cy="140" r="6"/>
-        <path class="arrow" d="M98 11L80 20L98 29Z"/>
-        <path class="arrow" d="M122 131L140 140L122 149Z"/>
+        <path class="elec-arrow" d="M98 11L80 20L98 29Z"/>
+        <path class="elec-arrow" d="M122 131L140 140L122 149Z"/>
       </svg>
-      <p>What electrons do: − to +</p>
+      <p><b>Electron flow:</b> − to + (shown inside wire animations)</p>
     </div>
   </figure>
+
+  <h3>Summary table</h3>
+  <table class="compare">
+    <thead>
+      <tr><th>State</th><th>Charge present?</th><th>Voltage / electric field?</th><th>Current?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Disconnected wire</td><td>Yes (neutral overall)</td><td>No</td><td>0 A</td></tr>
+      <tr><td>Battery + broken loop</td><td>Yes</td><td>Yes (across the gap)</td><td>0 A</td></tr>
+      <tr><td>Battery + closed loop + load</td><td>Yes</td><td>Yes</td><td>Yes (I &gt; 0)</td></tr>
+    </tbody>
+  </table>
 </article>
 
-<article id="atoms">
-  <h2>Atoms</h2>
-  <p class="date">30 December 2026</p>
+<article id="lesson-3">
+  <p class="kicker">Lesson 3</p>
+  <h2>Resistance, Ohm's law, and power</h2>
+  <p class="date">Core DC path</p>
 
-  <p class="key">Everything is made of tiny atoms.</p>
+  <p class="key">Ohm's law connects voltage, resistance, and current: I = V ÷ R.</p>
 
-  <h3>What is inside an atom?</h3>
-  <ul>
-    <li><b>Protons</b> sit in the middle. They are positive (+).</li>
-    <li><b>Neutrons</b> also sit in the middle. They have no charge.</li>
-    <li><b>Electrons</b> are around the outside. They are negative (−).</li>
-  </ul>
-  <figure>
-    <div>
-      <svg viewBox="0 0 320 200" aria-hidden="true">
-        <circle class="orbit" cx="110" cy="100" r="82"/>
-        <circle class="neutron" cx="124" cy="86" r="15"/>
-        <circle class="neutron" cx="96" cy="114" r="15"/>
-        <circle class="proton" cx="96" cy="86" r="15"/>
-        <circle class="proton" cx="124" cy="114" r="15"/>
-        <path class="sign" d="M89 86H103M96 79V93M117 114H131M124 107V121"/>
-        <circle class="electron" cx="52" cy="42" r="11"/>
-        <circle class="electron" cx="168" cy="158" r="11"/>
-        <path class="sign" d="M46 42H58M162 158H174"/>
-        <path class="pointer" d="M140 82L212 58M140 114H212M181 158H212"/>
-        <text x="218" y="63">Neutron</text>
-        <text x="218" y="119">Proton</text>
-        <text x="218" y="163">Electron</text>
-      </svg>
-      <p>A simple drawing of an atom. Real atoms are far too small to see.</p>
-    </div>
-  </figure>
+  <h3>What actually causes resistance?</h3>
+  <p>As the electric field pushes free electrons along, they keep bumping into the fixed positive ions. Each bump slows them down and heats the material up (and makes a bulb filament glow). <b>Resistance (R)</b>, measured in <b>ohms (Ω)</b>, simply tells you how hard it is for electrons to get through.</p>
 
-  <h3>What holds the electrons in?</h3>
-  <p>The protons do. Plus and minus pull towards each other, a bit like two magnets. Neutrons don't pull on electrons, because they have no charge.</p>
-
-  <h3>Why don't the electrons fall into the middle?</h3>
-  <p>The middle of an atom is called the <b>nucleus</b>. Electrons have energy of motion, called <b>kinetic energy</b>. The nucleus pulls them in, but their motion keeps them around it. It's a bit like the Moon going around the Earth.</p>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 180" aria-hidden="true">
-        <circle class="orbit" cx="110" cy="90" r="70"/>
-        <circle class="proton" cx="110" cy="90" r="17"/>
-        <path class="sign" d="M102 90H118M110 82V98"/>
-        <path class="wire" d="M180 76V44"/>
-        <path class="arrow" d="M171 46L180 28L189 46Z"/>
-        <path class="wire" d="M166 90H146"/>
-        <path class="arrow" d="M148 81L130 90L148 99Z"/>
-        <circle class="electron" cx="180" cy="90" r="11"/>
-        <path class="sign" d="M174 90H186"/>
-      </svg>
-      <p>Simple picture. The electron moves while the nucleus pulls it in.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 180" aria-hidden="true">
-        <radialGradient id="cloud">
-          <stop class="cloud" offset="0.2" stop-opacity="0.6"/>
-          <stop class="cloud" offset="1" stop-opacity="0"/>
-        </radialGradient>
-        <circle fill="url(#cloud)" cx="110" cy="90" r="86"/>
-        <circle class="proton" cx="110" cy="90" r="17"/>
-        <path class="sign" d="M102 90H118M110 82V98"/>
-      </svg>
-      <p>Closer to real life. The electron is spread out like a fuzzy cloud.</p>
-    </div>
-  </figure>
-
-  <h3>How are electrons arranged in copper?</h3>
-  <p>Electrons sit in layers around the nucleus. These layers are called <b>shells</b>. The outermost one is the <b>valence shell</b>.</p>
-  <p>Copper has four shells. Its valence shell has only one electron.</p>
-  <figure>
-    <div>
-      <svg viewBox="0 0 320 220" aria-hidden="true">
-        <circle class="orbit" cx="110" cy="110" r="34"/>
-        <circle class="orbit" cx="110" cy="110" r="56"/>
-        <circle class="orbit" cx="110" cy="110" r="78"/>
-        <circle class="orbit" cx="110" cy="110" r="100"/>
-        <circle class="proton" cx="110" cy="110" r="16"/>
-        <path class="sign" d="M102 110H118M110 102V118"/>
-        <!-- pathLength is the number of electrons in the shell -->
-        <circle class="shell" cx="110" cy="110" r="34" pathLength="2"/>
-        <circle class="shell" cx="110" cy="110" r="56" pathLength="8"/>
-        <circle class="shell" cx="110" cy="110" r="78" pathLength="18"/>
-        <circle class="parcel" cx="197" cy="60" r="9"/>
-        <path class="pointer" d="M209 60H230"/>
-        <text x="236" y="57">Valence</text>
-        <text x="236" y="76">electron</text>
-      </svg>
-      <p>A copper atom. From the inside out, its shells hold 2, 8, 18 and 1 electrons.</p>
-    </div>
-  </figure>
-
-  <h3>Why is copper good for wires?</h3>
-  <p>Copper holds its valence electron loosely, so that electron can leave its atom and wander. It is then called a <b>free electron</b>.</p>
-  <p>Electrons are all negative, so they push each other away. In a wire, the battery makes the free electrons all drift the same way. Think of a pipe already full of water: push at one end, and it moves along the whole pipe.</p>
-  <figure>
-    <div>
-      <svg viewBox="0 0 320 140" aria-hidden="true">
-        <rect class="house" x="6" y="8" width="308" height="124" rx="12"/>
-        <circle class="proton" cx="48" cy="38" r="17"/><text class="on-copper" x="48" y="43" text-anchor="middle">Cu</text>
-        <circle class="proton" cx="122" cy="38" r="17"/><text class="on-copper" x="122" y="43" text-anchor="middle">Cu</text>
-        <circle class="proton" cx="196" cy="38" r="17"/><text class="on-copper" x="196" y="43" text-anchor="middle">Cu</text>
-        <circle class="proton" cx="270" cy="38" r="17"/><text class="on-copper" x="270" y="43" text-anchor="middle">Cu</text>
-        <circle class="proton" cx="48" cy="102" r="17"/><text class="on-copper" x="48" y="107" text-anchor="middle">Cu</text>
-        <circle class="proton" cx="122" cy="102" r="17"/><text class="on-copper" x="122" y="107" text-anchor="middle">Cu</text>
-        <circle class="proton" cx="196" cy="102" r="17"/><text class="on-copper" x="196" y="107" text-anchor="middle">Cu</text>
-        <circle class="proton" cx="270" cy="102" r="17"/><text class="on-copper" x="270" y="107" text-anchor="middle">Cu</text>
-        <circle class="parcel" cx="30" cy="70" r="8"/><path class="wire" d="M41 70H50"/><path class="arrow" d="M48 63L61 70L48 77Z"/>
-        <circle class="parcel" cx="104" cy="70" r="8"/><path class="wire" d="M115 70H124"/><path class="arrow" d="M122 63L135 70L122 77Z"/>
-        <circle class="parcel" cx="178" cy="70" r="8"/><path class="wire" d="M189 70H198"/><path class="arrow" d="M196 63L209 70L196 77Z"/>
-        <circle class="parcel" cx="252" cy="70" r="8"/><path class="wire" d="M263 70H272"/><path class="arrow" d="M270 63L283 70L270 77Z"/>
-      </svg>
-      <p>Inside a copper wire. The yellow free electrons drift along. The copper (Cu) stays in place.</p>
-    </div>
-  </figure>
-
-  <h3>What is conductivity?</h3>
-  <p><b>Conductivity</b> is how easily electricity can go through a material. More free electrons usually means higher conductivity. Copper's is high. Plastic's is very low.</p>
-
-  <h3>What is an ion?</h3>
-  <p>A normal atom has the same number of protons and electrons. If it loses or gains electrons, the numbers no longer match. It is then called an <b>ion</b>.</p>
-  <p>When a copper atom loses its free electron, what is left is a copper ion. It is <b>positive</b>, because it has 29 protons but only 28 electrons.</p>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 150" aria-hidden="true">
-        <circle class="orbit" cx="90" cy="75" r="58"/>
-        <circle class="proton" cx="90" cy="75" r="17"/><text class="on-copper" x="90" y="80" text-anchor="middle">Cu</text>
-        <circle class="parcel" cx="148" cy="75" r="9"/>
-      </svg>
-      <p>Copper atom. The numbers match.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 150" aria-hidden="true">
-        <circle class="orbit" cx="90" cy="75" r="58"/>
-        <circle class="proton" cx="90" cy="75" r="17"/><text class="on-copper" x="90" y="80" text-anchor="middle">Cu⁺</text>
-        <circle class="parcel" cx="170" cy="75" r="8"/><path class="wire" d="M181 75H190"/><path class="arrow" d="M188 68L201 75L188 82Z"/>
-      </svg>
-      <p>Copper ion. One electron has left, so it is positive.</p>
-    </div>
-  </figure>
-
-  <h3>Why doesn't electricity flow through plastic?</h3>
-  <p>Plastic and rubber have almost no free electrons. Neighbouring atoms share their outer electrons, and that locks them in place. Materials like this are called <b>insulators</b>. Materials like copper are called <b>conductors</b>.</p>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 140" aria-hidden="true">
-        <rect class="house" x="4" y="6" width="212" height="128" rx="12"/>
-        <circle class="proton" cx="42" cy="36" r="17"/><text class="on-copper" x="42" y="41" text-anchor="middle">Cu</text>
-        <circle class="proton" cx="110" cy="36" r="17"/><text class="on-copper" x="110" y="41" text-anchor="middle">Cu</text>
-        <circle class="proton" cx="178" cy="36" r="17"/><text class="on-copper" x="178" y="41" text-anchor="middle">Cu</text>
-        <circle class="proton" cx="42" cy="104" r="17"/><text class="on-copper" x="42" y="109" text-anchor="middle">Cu</text>
-        <circle class="proton" cx="110" cy="104" r="17"/><text class="on-copper" x="110" y="109" text-anchor="middle">Cu</text>
-        <circle class="proton" cx="178" cy="104" r="17"/><text class="on-copper" x="178" y="109" text-anchor="middle">Cu</text>
-        <circle class="parcel" cx="26" cy="70" r="8"/><path class="wire" d="M37 70H46"/><path class="arrow" d="M44 63L57 70L44 77Z"/>
-        <circle class="parcel" cx="94" cy="70" r="8"/><path class="wire" d="M105 70H114"/><path class="arrow" d="M112 63L125 70L112 77Z"/>
-        <circle class="parcel" cx="162" cy="70" r="8"/><path class="wire" d="M173 70H182"/><path class="arrow" d="M180 63L193 70L180 77Z"/>
-      </svg>
-      <p>Conductor. Free electrons can move.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 140" aria-hidden="true">
-        <rect class="house" x="4" y="6" width="212" height="128" rx="12"/>
-        <circle class="neutron" cx="42" cy="36" r="17"/>
-        <circle class="neutron" cx="110" cy="36" r="17"/>
-        <circle class="neutron" cx="178" cy="36" r="17"/>
-        <circle class="neutron" cx="42" cy="104" r="17"/>
-        <circle class="neutron" cx="110" cy="104" r="17"/>
-        <circle class="neutron" cx="178" cy="104" r="17"/>
-        <circle class="parcel" cx="69" cy="36" r="6"/><circle class="parcel" cx="83" cy="36" r="6"/>
-        <circle class="parcel" cx="137" cy="36" r="6"/><circle class="parcel" cx="151" cy="36" r="6"/>
-        <circle class="parcel" cx="69" cy="104" r="6"/><circle class="parcel" cx="83" cy="104" r="6"/>
-        <circle class="parcel" cx="137" cy="104" r="6"/><circle class="parcel" cx="151" cy="104" r="6"/>
-        <circle class="parcel" cx="42" cy="63" r="6"/><circle class="parcel" cx="42" cy="77" r="6"/>
-        <circle class="parcel" cx="110" cy="63" r="6"/><circle class="parcel" cx="110" cy="77" r="6"/>
-        <circle class="parcel" cx="178" cy="63" r="6"/><circle class="parcel" cx="178" cy="77" r="6"/>
-      </svg>
-      <p>Insulator. Electrons are locked between atoms.</p>
-    </div>
-  </figure>
-  <p>A huge push can still force electrons through an insulator. Lightning does this to air.</p>
-
-  <h3>What is a semiconductor?</h3>
-  <p>A <b>semiconductor</b> is in between a conductor and an insulator. <b>Silicon</b> is the most famous one. It has 4 electrons in its valence shell.</p>
-  <figure>
-    <div>
-      <svg viewBox="0 0 320 180" aria-hidden="true">
-        <circle class="orbit" cx="110" cy="90" r="34"/>
-        <circle class="orbit" cx="110" cy="90" r="56"/>
-        <circle class="orbit" cx="110" cy="90" r="78"/>
-        <circle class="proton" cx="110" cy="90" r="16"/>
-        <path class="sign" d="M102 90H118M110 82V98"/>
-        <circle class="shell" cx="110" cy="90" r="34" pathLength="2"/>
-        <circle class="shell" cx="110" cy="90" r="56" pathLength="8"/>
-        <circle class="parcel" cx="165" cy="35" r="9"/>
-        <circle class="parcel" cx="165" cy="145" r="9"/>
-        <circle class="parcel" cx="55" cy="35" r="9"/>
-        <circle class="parcel" cx="55" cy="145" r="9"/>
-        <path class="pointer" d="M177 35H206"/>
-        <text x="212" y="32">4 valence</text>
-        <text x="212" y="51">electrons</text>
-      </svg>
-      <p>A silicon atom. From the inside out, its shells hold 2, 8 and 4 electrons.</p>
-    </div>
-  </figure>
-  <p>Pure silicon carries electricity poorly. But we can control how well it does, and that makes it special. It's like a gate we can open and close.</p>
-  <figure class="three">
-    <div>
-      <svg viewBox="0 0 140 100" aria-hidden="true">
-        <rect class="lane" x="0" y="22" width="140" height="56"/>
-        <circle class="parcel" cx="16" cy="50" r="8"/><path class="wire" d="M28 50H118"/><path class="arrow" d="M116 42L128 50L116 58Z"/>
-      </svg>
-      <p><b>Copper</b><br>Open road</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 140 100" aria-hidden="true">
-        <rect class="lane" x="0" y="22" width="140" height="56"/>
-        <circle class="parcel" cx="16" cy="50" r="8"/><path class="wire" d="M28 50H58"/><path class="arrow" d="M56 42L68 50L56 58Z"/>
-        <rect class="arrow" x="76" y="10" width="20" height="80"/>
-      </svg>
-      <p><b>Plastic</b><br>Wall</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 140 100" aria-hidden="true">
-        <rect class="lane" x="0" y="22" width="140" height="56"/>
-        <circle class="parcel" cx="16" cy="50" r="8"/><path class="wire" d="M28 50H58"/><path class="arrow" d="M56 42L68 50L56 58Z"/>
-        <path class="orbit" d="M80 22V78"/><path class="gate" d="M80 22L122 46"/><circle class="arrow" cx="80" cy="22" r="6"/><circle class="arrow" cx="80" cy="78" r="6"/>
-      </svg>
-      <p><b>Silicon</b><br>Gate</p>
-    </div>
-  </figure>
-  <p>There are two ways to control it:</p>
-  <ul>
-    <li>Add a tiny amount of another kind of atom. This is called <b>doping</b>.</li>
-    <li>Use a small voltage to open and close the gate. A <b>transistor</b> does this.</li>
-  </ul>
-  <p>Computer chips are made of huge numbers of these tiny gates.</p>
-
-  <h3>How can I guess which kind a material is?</h3>
-  <p>Count the electrons in the outer shell.</p>
-  <ul>
-    <li><b>1 to 3:</b> usually a conductor.</li>
-    <li><b>4:</b> often a semiconductor.</li>
-    <li><b>5 or more:</b> usually an insulator.</li>
-  </ul>
-  <figure class="three">
-    <div>
-      <svg viewBox="0 0 140 140" aria-hidden="true">
-        <circle class="orbit" cx="70" cy="70" r="24"/>
-        <circle class="orbit" cx="70" cy="70" r="42"/>
-        <circle class="orbit" cx="70" cy="70" r="60"/>
-        <circle class="proton" cx="70" cy="70" r="11"/>
-        <circle class="shell small" cx="70" cy="70" r="24" pathLength="2"/>
-        <circle class="shell small" cx="70" cy="70" r="42" pathLength="8"/>
-        <circle class="parcel" cx="70" cy="10" r="7"/>
-        <circle class="parcel" cx="122" cy="100" r="7"/>
-        <circle class="parcel" cx="18" cy="100" r="7"/>
-      </svg>
-      <p><b>Aluminium</b><br>3 outer electrons</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 140 140" aria-hidden="true">
-        <circle class="orbit" cx="70" cy="70" r="24"/>
-        <circle class="orbit" cx="70" cy="70" r="42"/>
-        <circle class="orbit" cx="70" cy="70" r="60"/>
-        <circle class="proton" cx="70" cy="70" r="11"/>
-        <circle class="shell small" cx="70" cy="70" r="24" pathLength="2"/>
-        <circle class="shell small" cx="70" cy="70" r="42" pathLength="8"/>
-        <circle class="parcel" cx="112" cy="28" r="7"/>
-        <circle class="parcel" cx="112" cy="112" r="7"/>
-        <circle class="parcel" cx="28" cy="112" r="7"/>
-        <circle class="parcel" cx="28" cy="28" r="7"/>
-      </svg>
-      <p><b>Silicon</b><br>4 outer electrons</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 140 140" aria-hidden="true">
-        <circle class="orbit" cx="70" cy="70" r="24"/>
-        <circle class="orbit" cx="70" cy="70" r="42"/>
-        <circle class="proton" cx="70" cy="70" r="11"/>
-        <circle class="shell small" cx="70" cy="70" r="24" pathLength="2"/>
-        <circle class="parcel" cx="70" cy="28" r="7"/>
-        <circle class="parcel" cx="100" cy="40" r="7"/>
-        <circle class="parcel" cx="112" cy="70" r="7"/>
-        <circle class="parcel" cx="100" cy="100" r="7"/>
-        <circle class="parcel" cx="70" cy="112" r="7"/>
-        <circle class="parcel" cx="40" cy="100" r="7"/>
-        <circle class="parcel" cx="28" cy="70" r="7"/>
-        <circle class="parcel" cx="40" cy="40" r="7"/>
-      </svg>
-      <p><b>Neon</b><br>8 outer electrons</p>
-    </div>
-  </figure>
-  <p>Aluminium is a conductor, silicon is a semiconductor and neon is an insulator. This is a handy rule, but it isn't true every time.</p>
-  <p>Careful with the spelling: <b>silicon</b> is used in chips. <b>Silicone</b> is a rubbery material, and it's an insulator.</p>
-
-  <h3>Do protons move too?</h3>
-  <p>No. In a solid, protons stay in place. Their job is to pull on the electrons and help hold them. In a wire, only the electrons flow.</p>
-</article>
-
-<article id="push-and-flow">
-  <h2>Push and flow</h2>
-  <p class="date">30 December 2026</p>
-
-  <p class="key">A battery pushes. Electrons flow.</p>
-
-  <h3>What is EMF?</h3>
-  <p><b>EMF</b> is the push that a battery gives. It is measured in volts (V).</p>
-  <p>The battery doesn't add extra electrons. They are already in the wire. The battery just makes them all drift the same way. That flow is called <b>current</b>.</p>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 100" aria-hidden="true">
-        <rect class="house" x="4" y="10" width="212" height="80" rx="12"/>
-        <circle class="parcel" cx="30" cy="32" r="8"/><path class="wire" d="M38 40L43 45"/><path class="arrow" d="M39 50L51 53L48 41Z"/>
-        <circle class="parcel" cx="100" cy="38" r="8"/><path class="wire" d="M89 41L82 43"/><path class="arrow" d="M80 38L71 47L84 49Z"/>
-        <circle class="parcel" cx="130" cy="62" r="8"/><path class="wire" d="M138 54L143 49"/><path class="arrow" d="M148 53L151 41L139 44Z"/>
-        <circle class="parcel" cx="192" cy="36" r="8"/><path class="wire" d="M189 47L187 54"/><path class="arrow" d="M181 52L183 65L192 56Z"/>
-        <circle class="parcel" cx="62" cy="72" r="8"/><path class="wire" d="M73 71L81 70"/><path class="arrow" d="M82 76L92 69L80 64Z"/>
-      </svg>
-      <p>No battery. Electrons wander in all directions.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 100" aria-hidden="true">
-        <rect class="house" x="4" y="10" width="212" height="80" rx="12"/>
-        <circle class="parcel" cx="24" cy="32" r="8"/><path class="wire" d="M35 32L43 32"/><path class="arrow" d="M43 38L54 32L43 26Z"/>
-        <circle class="parcel" cx="94" cy="32" r="8"/><path class="wire" d="M105 32L113 32"/><path class="arrow" d="M113 38L124 32L113 26Z"/>
-        <circle class="parcel" cx="164" cy="32" r="8"/><path class="wire" d="M175 32L183 32"/><path class="arrow" d="M183 38L194 32L183 26Z"/>
-        <circle class="parcel" cx="48" cy="68" r="8"/><path class="wire" d="M59 68L67 68"/><path class="arrow" d="M67 74L78 68L67 62Z"/>
-        <circle class="parcel" cx="118" cy="68" r="8"/><path class="wire" d="M129 68L137 68"/><path class="arrow" d="M137 74L148 68L137 62Z"/>
-      </svg>
-      <p>With a battery in a loop. They all drift one way.</p>
-    </div>
-  </figure>
-
-  <h3>Where does the push come from?</h3>
-  <p>The − side of a battery has a few extra electrons, so it's a little crowded. The + side is a little short of them. <a href="#batteries">How a battery does this</a></p>
-  <ul>
-    <li>The − side pushes electrons away.</li>
-    <li>The + side pulls electrons in.</li>
-  </ul>
-  <p>Electrons all along the wire feel this at almost the same time. The proper name for it is an <b>electric field</b>.</p>
-  <figure>
-    <div>
-      <svg viewBox="0 0 320 180" aria-hidden="true">
-        <path class="wire" d="M110 140H30V30H290V140H210"/>
-        <rect class="house" x="110" y="114" width="100" height="52" rx="6"/>
-        <path class="orbit" d="M163 114V166"/>
-        <circle class="parcel" cx="121" cy="126" r="6"/>
-        <circle class="parcel" cx="135" cy="126" r="6"/>
-        <circle class="parcel" cx="149" cy="126" r="6"/>
-        <circle class="parcel" cx="121" cy="140" r="6"/>
-        <circle class="parcel" cx="135" cy="140" r="6"/>
-        <circle class="parcel" cx="149" cy="140" r="6"/>
-        <circle class="parcel" cx="121" cy="154" r="6"/>
-        <circle class="parcel" cx="135" cy="154" r="6"/>
-        <circle class="parcel" cx="149" cy="154" r="6"/>
-        <circle class="parcel" cx="190" cy="140" r="6"/>
-        <circle class="parcel" cx="30" cy="115" r="7"/><path class="arrow" d="M37 102L30 90L23 102Z"/>
-        <circle class="parcel" cx="30" cy="70" r="7"/><path class="arrow" d="M37 57L30 45L23 57Z"/>
-        <circle class="parcel" cx="70" cy="30" r="7"/><path class="arrow" d="M83 37L95 30L83 23Z"/>
-        <circle class="parcel" cx="150" cy="30" r="7"/><path class="arrow" d="M163 37L175 30L163 23Z"/>
-        <circle class="parcel" cx="230" cy="30" r="7"/><path class="arrow" d="M243 37L255 30L243 23Z"/>
-        <circle class="parcel" cx="290" cy="60" r="7"/><path class="arrow" d="M283 73L290 85L297 73Z"/>
-        <circle class="parcel" cx="290" cy="105" r="7"/><path class="arrow" d="M283 118L290 130L297 118Z"/>
-        <text x="46" y="92">− pushes</text>
-        <text x="274" y="92" text-anchor="end">+ pulls</text>
-      </svg>
-      <p>The box is the battery. Its − side is on the left and its + side is on the right. The real difference is tiny.</p>
-    </div>
-  </figure>
-
-  <h3>Is an electric field the same as EMF?</h3>
-  <p>No. It's confusing because EMF is short for two different things:</p>
-  <ul>
-    <li><b>Electromotive force:</b> how strong a battery's push is, in volts. This is what EMF means in my notes.</li>
-    <li><b>Electromagnetic field:</b> an electric field and a magnetic field together.</li>
-  </ul>
-  <p>The <b>electric field</b> is what pushes the electrons along the wire. It is only one part of an electromagnetic field.</p>
-
-  <h3>Where are these fields in copper?</h3>
-  <p><b>Electric field:</b> every charge always has a tiny one around it. In a copper atom, it's how the + nucleus holds on to its − electrons.</p>
-  <figure>
-    <div>
-      <svg viewBox="0 0 320 180" aria-hidden="true">
-        <path class="electric" d="M132 90L170 90M129 101L162 120M121 109L140 142M110 112L110 150M99 109L80 142M91 101L58 120M88 90L50 90M91 79L58 60M99 71L80 38M110 68L110 30M121 71L140 38M129 79L162 60"/>
-        <circle class="orbit" cx="110" cy="90" r="74"/>
-        <circle class="proton" cx="110" cy="90" r="17"/><text class="on-copper" x="110" y="95" text-anchor="middle">Cu</text>
-        <circle class="parcel" cx="184" cy="90" r="9"/>
-        <path class="pointer" d="M156 47L206 38"/>
-        <text x="212" y="36">Electric</text>
-        <text x="212" y="55">field</text>
-      </svg>
-      <p>The electric field spreads out from the nucleus and holds the electron.</p>
-    </div>
-  </figure>
-  <p><b>Magnetic field:</b> this appears around a wire when its free electrons drift along together. In other words, when there is a current.</p>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 140" aria-hidden="true">
-        <rect class="house" x="4" y="50" width="212" height="40" rx="8"/>
-        <circle class="parcel" cx="34" cy="70" r="7"/><path class="arrow" d="M23 64L12 70L23 76Z"/>
-        <circle class="parcel" cx="70" cy="70" r="7"/><path class="arrow" d="M82 71L90 62L78 60Z"/>
-        <circle class="parcel" cx="128" cy="70" r="7"/><path class="arrow" d="M116 69L108 78L120 80Z"/>
-        <circle class="parcel" cx="172" cy="70" r="7"/><path class="arrow" d="M182 78L194 74L184 66Z"/>
-      </svg>
-      <p>No current. Electrons wander, so their magnetic effects cancel out.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 140" aria-hidden="true">
-        <path class="magnetic" d="M70 22A14 48 0 0 1 70 118"/>
-        <path class="magnetic" d="M134 22A14 48 0 0 1 134 118"/>
-        <path class="magnetic" d="M198 22A14 48 0 0 1 198 118"/>
-        <rect class="house" x="4" y="50" width="212" height="40" rx="8"/>
-        <circle class="parcel" cx="20" cy="70" r="7"/><path class="arrow" d="M31 76L42 70L31 64Z"/>
-        <circle class="parcel" cx="84" cy="70" r="7"/><path class="arrow" d="M95 76L106 70L95 64Z"/>
-        <circle class="parcel" cx="148" cy="70" r="7"/><path class="arrow" d="M159 76L170 70L159 64Z"/>
-        <path class="magnetic" d="M70 22A14 48 0 0 0 70 118"/><path class="magnetic-tip" d="M48 40L59 24L66 42Z"/>
-        <path class="magnetic" d="M134 22A14 48 0 0 0 134 118"/><path class="magnetic-tip" d="M112 40L123 24L130 42Z"/>
-        <path class="magnetic" d="M198 22A14 48 0 0 0 198 118"/><path class="magnetic-tip" d="M176 40L187 24L194 42Z"/>
-      </svg>
-      <p>Current. A magnetic field circles around the wire.</p>
-    </div>
-  </figure>
-  <p>The tiny electric fields inside atoms are always there. The push along the whole wire is only there when I connect a battery. When electrons flow, a magnetic field appears too. Electric and magnetic fields together are called the <b>electromagnetic field</b>.</p>
-  <p>I can see this in real life: a compass needle moves when it's close to a wire with enough current. Electromagnets and motors work this way too.</p>
-
-  <h3>What do these fields do to a charge?</h3>
-  <ul>
-    <li><b>An electric field</b> pushes a charge, even when the charge is still.</li>
-    <li><b>A magnetic field</b> pushes a charge only when it is moving. The push is sideways.</li>
-  </ul>
-  <p>Together, these pushes are called the <b>electromagnetic force</b>. Try all three here:</p>
-  <figure id="fields-demo">
-    <div class="controls tabs">
-      <button type="button" data-tab="0">Electric field</button>
-      <button type="button" data-tab="1">Magnetic field</button>
-      <button type="button" data-tab="2">Force on a wire</button>
-    </div>
-    <svg viewBox="0 0 360 300" role="img" aria-label="Moving picture of the field or force chosen above. The words below describe it."></svg>
+  <figure id="wire-demo">
+    <canvas role="img" aria-label="Inside a resistive wire: electrons accelerate under an electric field, collide with fixed copper ions, and produce heat flashes"></canvas>
     <div class="controls">
-      <label for="fields-slider" id="fields-slider-label"><b>Charge in the middle: +6</b></label>
-      <input type="range" id="fields-slider" min="-10" max="10" step="1" value="6">
-      <button type="button" id="fields-swap" hidden>Swap magnets</button>
+      <label for="volts"><b>Voltage: <span id="volts-value">6 V</span></b> How hard the electric field pushes electrons</label>
+      <input type="range" id="volts" min="0" max="9" step="1" value="6">
+      <label for="ohms"><b>Resistance: <span id="ohms-value">3 Ω</span></b> How often electrons bump into ions</label>
+      <input type="range" id="ohms" min="1" max="10" step="1" value="3">
+      <p class="result"><b>Current: <output id="amps-value" for="volts ohms">6 V ÷ 3 Ω = 2 A</output></b>
+        <span>Power turned into heat: <output id="watts-value" for="volts ohms">6 V × 2 A = 12 W</output></span></p>
+      <button type="button" id="wire-play">Pause</button>
+      <button type="button" id="wire-reset">Reset</button>
     </div>
-    <p id="fields-caption" aria-live="polite"></p>
+    <p>Left cap = − terminal · Right cap = + terminal · Yellow flash = heat from a collision.</p>
   </figure>
-  <p>The sideways push on a wire is what spins a <b>motor</b>.</p>
+  <p>Higher voltage pushes electrons harder between bumps (more flow). Higher resistance means more bumps (less flow). Real electrons jiggle much faster and drift much slower than shown here.</p>
 
-  <h3>Can I feel the magnetic field if I touch a wire?</h3>
-  <p>No. The magnetic field around a normal wire is weak. Also, magnets don't pull on my body the way they pull on iron.</p>
-  <p>An <b>electric shock</b> is different. It happens when current flows through my body, because I have become part of the loop.</p>
+  <h3>The two equations you will use constantly</h3>
+  <div class="formula">I = V ÷ R <span>Flow = push ÷ resistance &nbsp;|&nbsp; Rearranged: V = I × R &nbsp;|&nbsp; R = V ÷ I</span></div>
+  <div class="formula">P = V × I <span>Power in <b>watts (W)</b> = how fast energy is used (joules per second). Wire heat loss: <b>P = I² × R</b>.</span></div>
+
+  <table class="compare">
+    <thead>
+      <tr><th>Quantity</th><th>Symbol</th><th>Unit</th><th>Plain meaning</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Voltage</td><td>V</td><td>volt (V)</td><td>The electrical push between two points</td></tr>
+      <tr><td>Current</td><td>I</td><td>amp (A), mA</td><td>How much charge flows past a spot per second</td></tr>
+      <tr><td>Resistance</td><td>R</td><td>ohm (Ω)</td><td>How hard it is for electrons to get through</td></tr>
+      <tr><td>Power</td><td>P</td><td>watt (W)</td><td>How fast energy turns into heat, light, or motion</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Real-world examples</h3>
+  <p>A wall socket in India supplies a fixed ~230 V. The resistance of the device plugged in sets the current:</p>
+  <ul>
+    <li><b>Room heater:</b> 230 V ÷ 23 Ω = <b>10 A</b> → power = 230 V × 10 A = <b>2,300 W</b></li>
+    <li><b>Small torch (DC):</b> 3 V ÷ 10 Ω = <b>0.3 A</b> (300 mA) → power = 3 V × 0.3 A = <b>0.9 W</b></li>
+    <li><b>Phone charger:</b> acts like high resistance → draws only a tiny current from the wall</li>
+  </ul>
+
+  <h3>Checking resistance with a multimeter</h3>
+  <ul>
+    <li><b><code>OL</code> or <code>1</code> (infinite resistance):</b> broken path. No current can flow.</li>
+    <li><b>Close to <code>0.0 Ω</code>:</b> unbroken path that lets current through easily.</li>
+  </ul>
   <figure class="pair">
     <div>
-      <svg viewBox="0 0 220 160" aria-hidden="true">
-        <path class="orbit" d="M0 154H220"/>
-        <path class="magnetic" d="M14 35A26 9 0 0 1 66 35"/>
-        <path class="magnetic" d="M14 75A26 9 0 0 1 66 75"/>
-        <path class="magnetic" d="M14 115A26 9 0 0 1 66 115"/>
-        <path class="copper-line" d="M40 6V148"/>
-        <path class="magnetic" d="M14 35A26 9 0 0 0 66 35"/>
-        <path class="magnetic" d="M14 75A26 9 0 0 0 66 75"/>
-        <path class="magnetic" d="M14 115A26 9 0 0 0 66 115"/>
-        <circle class="head" cx="150" cy="44" r="14"/><path class="person" d="M150 58V108L134 150M150 108L166 150M150 76L128 100M150 76L172 100"/>
+      <svg viewBox="0 0 220 140" aria-hidden="true">
+        <path class="wire" d="M20 128H92M128 128H200" style="stroke-width:8"/>
+        <path class="pointer lead" d="M92 74L36 126M128 74L184 126"/>
+        <rect class="cell" x="66" y="4" width="88" height="72" rx="8"/><rect class="house" x="76" y="14" width="68" height="34" rx="3"/>
+        <text x="110" y="37" text-anchor="middle">OL</text>
       </svg>
-      <p>Magnetic field. I feel nothing.</p>
+      <p>Broken wire. Open path (∞ Ω).</p>
     </div>
     <div>
-      <svg viewBox="0 0 220 160" aria-hidden="true">
-        <path class="orbit" d="M0 154H220"/>
-        <path class="copper-line" d="M40 6V148"/>
-        <circle class="head" cx="130" cy="44" r="14"/><path class="person" d="M130 58V108L114 150M130 108L146 150M130 76L44 76M130 76L152 100"/>
-        <path class="arrow" d="M80 67L96 76L80 85ZM121 84L130 100L139 84Z"/>
+      <svg viewBox="0 0 220 140" aria-hidden="true">
+        <path class="wire" d="M20 128H200" style="stroke-width:8"/>
+        <path class="pointer lead" d="M92 74L36 126M128 74L184 126"/>
+        <rect class="cell" x="66" y="4" width="88" height="72" rx="8"/><rect class="house" x="76" y="14" width="68" height="34" rx="3"/>
+        <text x="110" y="37" text-anchor="middle">0.0 Ω</text>
       </svg>
-      <p>Shock. Current flows through me.</p>
+      <p>Intact wire. Almost 0 Ω.</p>
     </div>
   </figure>
   <div class="warning">
-    <p><b>Danger: house electricity can kill.</b> Never touch bare house wiring, and never open a socket. Keep wet hands away from switches and plugs, because wet skin lets more current in.</p>
-    <p>Small batteries, like AA or 9 V, are safe to touch with dry hands. Their push is too small to drive much current through dry skin.</p>
+    <p><b>Always switch off and disconnect power before measuring resistance.</b> Never put multimeter probes in a wall socket while learning.</p>
   </div>
+</article>
 
-  <h3>What moves inside my body in a shock?</h3>
-  <p>Mostly <b>ions</b>, not free electrons. My body is largely salty water. In water, salt splits into + ions and − ions, and these can drift.</p>
-  <p>So current is <b>any moving charge</b>. In a wire, it's free electrons. In my body, it's ions.</p>
+<article id="lesson-4">
+  <p class="kicker">Lesson 4</p>
+  <h2>Series and parallel circuits</h2>
+  <p class="date">Core DC path</p>
+
+  <p class="key">In series, components share the voltage and pass the same current. In parallel, each branch gets the full voltage.</p>
+
+  <h3>Series: one single path</h3>
+  <p>When parts sit one after another in one loop, the same current has to pass through all of them. Each bulb or resistor adds more resistance, so total resistance grows: <code>R_total = R₁ + R₂ + ...</code></p>
+  <p>More resistance means less current—so identical bulbs in series glow dimmer than a single bulb. Bulbs don't "pull" volts. The battery's push is shared across them—each bulb uses a slice of the total voltage (<code>V = I × R</code>).</p>
   <figure class="pair">
     <div>
-      <svg viewBox="0 0 220 110" aria-hidden="true">
-        <rect class="house" x="4" y="10" width="212" height="90" rx="12"/>
-        <circle class="parcel" cx="28" cy="36" r="8"/><path class="arrow" d="M41 29L55 36L41 43Z"/>
-        <circle class="parcel" cx="98" cy="36" r="8"/><path class="arrow" d="M111 29L125 36L111 43Z"/>
-        <circle class="parcel" cx="168" cy="36" r="8"/><path class="arrow" d="M181 29L195 36L181 43Z"/>
-        <circle class="parcel" cx="58" cy="74" r="8"/><path class="arrow" d="M71 67L85 74L71 81Z"/>
-        <circle class="parcel" cx="128" cy="74" r="8"/><path class="arrow" d="M141 67L155 74L141 81Z"/>
+      <svg viewBox="0 0 220 156" aria-hidden="true">
+        <path class="wire" d="M30 62V40H110M150 40H208V144H30V130"/>
+        <use href="#battery" x="30" y="100"/>
+        <use href="#bulb" transform="translate(130 40) rotate(90)"/>
       </svg>
-      <p>Wire. Free electrons drift one way.</p>
+      <p>One bulb: full 9 V across it, full current, bright.</p>
     </div>
     <div>
-      <svg viewBox="0 0 220 110" aria-hidden="true">
-        <rect class="water" x="4" y="10" width="212" height="90" rx="12"/>
-        <circle class="electron" cx="28" cy="36" r="10"/><path class="sign" d="M23 36H33"/><path class="arrow" d="M43 29L57 36L43 43Z"/>
-        <circle class="electron" cx="98" cy="36" r="10"/><path class="sign" d="M93 36H103"/><path class="arrow" d="M113 29L127 36L113 43Z"/>
-        <circle class="electron" cx="168" cy="36" r="10"/><path class="sign" d="M163 36H173"/><path class="arrow" d="M183 29L197 36L183 43Z"/>
-        <circle class="proton" cx="52" cy="74" r="10"/><path class="sign" d="M47 74H57M52 69V79"/><path class="arrow" d="M37 67L23 74L37 81Z"/>
-        <circle class="proton" cx="122" cy="74" r="10"/><path class="sign" d="M117 74H127M122 69V79"/><path class="arrow" d="M107 67L93 74L107 81Z"/>
-        <circle class="proton" cx="192" cy="74" r="10"/><path class="sign" d="M187 74H197M192 69V79"/><path class="arrow" d="M177 67L163 74L177 81Z"/>
+      <svg viewBox="0 0 220 156" aria-hidden="true">
+        <path class="wire" d="M30 62V40H50M90 40H100M140 40H150M190 40H208V144H30V130"/>
+        <use href="#battery" x="30" y="100"/>
+        <use href="#bulb" class="dim" transform="translate(70 40) rotate(90)"/>
+        <use href="#bulb" class="dim" transform="translate(120 40) rotate(90)"/>
+        <use href="#bulb" class="dim" transform="translate(170 40) rotate(90)"/>
       </svg>
-      <p>Body. The − ions and + ions drift opposite ways.</p>
+      <p>Three identical bulbs in series: 3 V each, lower current, dim.</p>
     </div>
   </figure>
-  <p>Why is that dangerous? My heart, muscles and nerves work on tiny electric signals. A shock disturbs them. It can also burn.</p>
 
-  <h3>Is there always charge in a wire?</h3>
-  <p>Yes, even in a wire lying in a drawer. The copper ions (+) and free electrons (−) are always in there. They balance out, so the wire as a whole is <b>neutral</b>.</p>
+  <figure>
+    <svg viewBox="0 0 340 198" aria-hidden="true">
+      <path class="wire" d="M18 32H54L120 77H144L210 122H234L300 167H328"/>
+      <text x="36" y="21" text-anchor="middle">9 V</text>
+      <text x="132" y="66" text-anchor="middle">6 V</text>
+      <text x="222" y="111" text-anchor="middle">3 V</text>
+      <text x="314" y="156" text-anchor="middle">0 V</text>
+      <text class="soft" x="80" y="92" text-anchor="end">Bulb 1 (−3 V)</text>
+      <text class="soft" x="170" y="137" text-anchor="end">Bulb 2 (−3 V)</text>
+      <text class="soft" x="260" y="184" text-anchor="end">Bulb 3 (−3 V)</text>
+    </svg>
+    <p>Voltage compared to the battery's − end drops 3 V across each matching bulb.</p>
+  </figure>
+
+  <h3>Parallel: separate branches</h3>
+  <p>When each bulb sits on its own branch directly between + and −, every bulb gets the full battery push. Adding another branch opens another path for current, so the currents add up: <code>I_total = I₁ + I₂ + ...</code></p>
+  <p>House lighting and wall sockets are wired in parallel: turning on a second lamp does not dim the first, because both still get 230 V.</p>
+  <figure>
+    <svg viewBox="0 0 260 160" aria-hidden="true">
+      <path class="wire" d="M30 60V26H220M30 128V146H220M100 26V71M100 101V146M160 26V71M160 101V146M220 26V71M220 101V146"/>
+      <use href="#battery" x="30" y="98"/>
+      <use href="#bulb" transform="translate(100 86) scale(.75)"/>
+      <use href="#bulb" transform="translate(160 86) scale(.75)"/>
+      <use href="#bulb" transform="translate(220 86) scale(.75)"/>
+    </svg>
+    <p>Parallel branches: each bulb gets the full battery voltage and stays bright.</p>
+  </figure>
+
+  <table class="compare">
+    <thead>
+      <tr><th>Property</th><th>Series</th><th>Parallel</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Paths for current</td><td>One shared loop</td><td>Multiple branches</td></tr>
+      <tr><td>Current</td><td>Same everywhere</td><td>Splits; total = sum of branches</td></tr>
+      <tr><td>Voltage</td><td>Divides across components</td><td>Same full voltage across every branch</td></tr>
+      <tr><td>If one bulb breaks</td><td>Whole loop stops</td><td>Other branches keep working</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Practice questions</h3>
+  <ol>
+    <li>A 12 V battery is connected to a 4 Ω lamp. How much current flows?
+      <details class="answer"><summary>Show answer</summary><p><code>I = V ÷ R = 12 V ÷ 4 Ω = 3 A</code>.</p></details>
+    </li>
+    <li>Two of those 4 Ω lamps are connected in <b>series</b> across the 12 V battery. How much current flows, and what is the voltage across each lamp?
+      <details class="answer"><summary>Show answer</summary><p>Total resistance = <code>4 + 4 = 8 Ω</code>. Current = <code>12 V ÷ 8 Ω = 1.5 A</code>. Each lamp drops <code>1.5 A × 4 Ω = 6 V</code>.</p></details>
+    </li>
+    <li>The same two 4 Ω lamps are connected in <b>parallel</b> across the 12 V battery. How much current flows through each lamp, and how much leaves the battery?
+      <details class="answer"><summary>Show answer</summary><p>Each branch gets 12 V, so each lamp draws <code>12 V ÷ 4 Ω = 3 A</code>. Total battery current = <code>3 A + 3 A = 6 A</code>.</p></details>
+    </li>
+    <li>How much power does a single 4 Ω lamp turn into heat and light on a 12 V battery?
+      <details class="answer"><summary>Show answer</summary><p><code>I = 3 A</code>, so <code>P = V × I = 12 V × 3 A = 36 W</code> (same result from <code>I² × R = 9 × 4 = 36 W</code>).</p></details>
+    </li>
+    <li>You remove a bulb from its holder and measure across it with a multimeter set to resistance. It shows <code>OL</code>. What does that mean?
+      <details class="answer"><summary>Show answer</summary><p>Infinite resistance (open circuit): the filament inside the bulb is broken.</p></details>
+    </li>
+  </ol>
+</article>
+
+<article id="lesson-5">
+  <p class="kicker">Lesson 5</p>
+  <h2>How batteries work</h2>
+  <p class="date">Core DC path</p>
+
+  <p class="key">A battery does not store extra electrons like a tank. Chemical reactions maintain the voltage difference between its terminals.</p>
+
+  <h3>How does a battery maintain a voltage?</h3>
+  <p>Inside a normal alkaline AA battery, chemical reactions keep a tiny extra bit of negative charge on the − end and a tiny shortage on the + end:</p>
   <ul>
-    <li><b>Charge</b> is always there.</li>
-    <li><b>Push</b> needs a battery.</li>
-    <li><b>Current</b> needs a battery and a full loop.</li>
+    <li>At the <b>− terminal</b>, a reaction involving <b>zinc</b> releases electrons.</li>
+    <li>At the <b>+ terminal</b>, a different chemical reaction accepts electrons.</li>
   </ul>
+  <p>When connected in a closed loop, for every electron that leaves the − terminal into the wire, one electron enters the + terminal from the wire.</p>
+  <figure>
+    <svg viewBox="0 0 320 180" aria-hidden="true">
+      <path class="wire" d="M70 138H24V28H144M176 28H296V138H250"/>
+      <use href="#bulb" transform="translate(160 28) rotate(90) scale(.8)"/>
+      <rect class="house" x="70" y="106" width="180" height="64" rx="6"/>
+      <path class="orbit" d="M160 106V170"/>
+      <circle class="electron" cx="24" cy="110" r="6.5"/><path class="elec-arrow" d="M31 97L24 85L17 97Z"/>
+      <circle class="electron" cx="24" cy="64" r="6.5"/><path class="elec-arrow" d="M31 51L24 39L17 51Z"/>
+      <circle class="electron" cx="76" cy="28" r="6.5"/><path class="elec-arrow" d="M89 35L101 28L89 21Z"/>
+      <circle class="electron" cx="222" cy="28" r="6.5"/><path class="elec-arrow" d="M235 35L247 28L235 21Z"/>
+      <circle class="electron" cx="296" cy="62" r="6.5"/><path class="elec-arrow" d="M289 75L296 87L303 75Z"/>
+      <circle class="electron" cx="296" cy="108" r="6.5"/><path class="elec-arrow" d="M289 121L296 133L303 121Z"/>
+      <text x="115" y="133" text-anchor="middle">− terminal</text>
+      <text class="soft" x="115" y="153" text-anchor="middle">releases e⁻</text>
+      <text x="205" y="133" text-anchor="middle">+ terminal</text>
+      <text class="soft" x="205" y="153" text-anchor="middle">accepts e⁻</text>
+    </svg>
+    <p>Electrons flow out of −, through the bulb, and into + (electron flow shown).</p>
+  </figure>
+
+  <h3>Why does an unused battery last for years?</h3>
+  <p>With no closed loop, electrons released at the − terminal have nowhere to go. They build up just enough to push back and stop the chemical reaction. Closing the loop lets them leave, so the reaction starts again.</p>
+
+  <h3>Why does a battery run out?</h3>
+  <p>A battery runs dead because its <b>starting chemicals</b> get used up—not because it ran out of electrons. A dead battery has just as many electrons as a new one; it simply can't keep pushing them apart to maintain the voltage.</p>
   <figure class="three">
     <div>
       <svg viewBox="0 0 140 140" aria-hidden="true">
-        <rect class="house" x="6" y="42" width="128" height="52" rx="10"/>
-        <circle class="proton" cx="24" cy="58" r="9"/><path class="sign" d="M19 58H29M24 53V63"/><circle class="parcel" cx="24" cy="81" r="6"/>
-        <circle class="proton" cx="54" cy="58" r="9"/><path class="sign" d="M49 58H59M54 53V63"/><circle class="parcel" cx="54" cy="81" r="6"/>
-        <circle class="proton" cx="84" cy="58" r="9"/><path class="sign" d="M79 58H89M84 53V63"/><circle class="parcel" cx="84" cy="81" r="6"/>
-        <circle class="proton" cx="114" cy="58" r="9"/><path class="sign" d="M109 58H119M114 53V63"/><circle class="parcel" cx="114" cy="81" r="6"/>
+        <rect class="cap" x="58" y="10" width="24" height="12"/>
+        <rect class="house" x="34" y="22" width="72" height="106" rx="6"/>
+        <path class="chemical" d="M36 34H104V126H36Z"/>
+        <circle class="electron" cx="54" cy="48" r="5.5"/>
+        <circle class="electron" cx="86" cy="48" r="5.5"/>
+        <circle class="electron" cx="54" cy="76" r="5.5"/>
+        <circle class="electron" cx="86" cy="76" r="5.5"/>
+        <circle class="electron" cx="54" cy="104" r="5.5"/>
+        <circle class="electron" cx="86" cy="104" r="5.5"/>
       </svg>
-      <p><b>Just a wire</b><br>Charge</p>
+      <p><b>New</b><br>Full chemicals</p>
     </div>
     <div>
       <svg viewBox="0 0 140 140" aria-hidden="true">
-        <path class="wire" d="M28 32V14H120V52M120 88V124H28V100"/>
-        <use href="#battery" x="28" y="70"/>
-        <circle class="parcel" cx="60" cy="14" r="6"/>
-        <circle class="parcel" cx="100" cy="14" r="6"/>
-        <circle class="parcel" cx="120" cy="38" r="6"/>
-        <circle class="parcel" cx="120" cy="102" r="6"/>
-        <circle class="parcel" cx="60" cy="124" r="6"/>
-        <circle class="parcel" cx="100" cy="124" r="6"/>
+        <rect class="cap" x="58" y="10" width="24" height="12"/>
+        <rect class="house" x="34" y="22" width="72" height="106" rx="6"/>
+        <path class="chemical" d="M36 82H104V126H36Z"/>
+        <circle class="electron" cx="54" cy="48" r="5.5"/>
+        <circle class="electron" cx="86" cy="48" r="5.5"/>
+        <circle class="electron" cx="54" cy="76" r="5.5"/>
+        <circle class="electron" cx="86" cy="76" r="5.5"/>
+        <circle class="electron" cx="54" cy="104" r="5.5"/>
+        <circle class="electron" cx="86" cy="104" r="5.5"/>
       </svg>
-      <p><b>Broken loop</b><br>Charge and push</p>
+      <p><b>Half used</b><br>Chemicals shrinking</p>
     </div>
     <div>
       <svg viewBox="0 0 140 140" aria-hidden="true">
-        <path class="wire" d="M28 32V14H120V124H28V100"/>
-        <use href="#battery" x="28" y="70"/>
-        <circle class="parcel" cx="54" cy="124" r="6"/>
-        <circle class="parcel" cx="120" cy="108" r="6"/>
-        <circle class="parcel" cx="120" cy="60" r="6"/>
-        <circle class="parcel" cx="88" cy="14" r="6"/>
-        <path class="arrow" d="M74 116L88 124L74 132ZM112 92L120 78L128 92ZM112 44L120 30L128 44ZM72 6L58 14L72 22Z"/>
+        <rect class="cap" x="58" y="10" width="24" height="12"/>
+        <rect class="house" x="34" y="22" width="72" height="106" rx="6"/>
+        <circle class="electron" cx="54" cy="48" r="5.5"/>
+        <circle class="electron" cx="86" cy="48" r="5.5"/>
+        <circle class="electron" cx="54" cy="76" r="5.5"/>
+        <circle class="electron" cx="86" cy="76" r="5.5"/>
+        <circle class="electron" cx="54" cy="104" r="5.5"/>
+        <circle class="electron" cx="86" cy="104" r="5.5"/>
       </svg>
-      <p><b>Full loop</b><br>Charge, push and current</p>
+      <p><b>Dead</b><br>Chemicals used up</p>
+    </div>
+  </figure>
+  <p>Teal fill = starting chemicals (shrinks as the battery is used). Dark dots = electrons (total count stays the same).</p>
+
+  <h3>Rechargeable vs ordinary batteries</h3>
+  <p>Using a battery turns its starting chemicals into different ones. Charging pushes current backwards to try to change them back:</p>
+  <ul>
+    <li><b>Rechargeable (Ni-MH, Li-ion):</b> the chemicals can turn right back.</li>
+    <li><b>Ordinary alkaline AA:</b> the chemicals can't turn back properly. Pushing current backwards makes heat and gas trapped inside the sealed case, which can leak or burst.</li>
+  </ul>
+  <div class="warning">
+    <p><b>Only charge batteries labelled "rechargeable" or "Ni-MH" (often 1.2 V).</b> Ordinary 1.5 V alkaline cells are safe to use, but never safe to charge.</p>
+  </div>
+</article>
+
+<article id="bonus-ac-grid" class="bonus-article">
+  <p class="kicker">Bonus A — Optional detour</p>
+  <h2>AC, DC, and power grids</h2>
+  <p class="date">You can skip this for now on the path to chips</p>
+
+  <p class="key">DC flows one way. AC flips direction back and forth, making transformers and long-distance power grids efficient.</p>
+
+  <h3>DC vs AC</h3>
+  <ul>
+    <li><b>DC (direct current):</b> the + and − ends stay fixed; electrons drift one way. Batteries, USB, and computer chips run on DC.</li>
+    <li><b>AC (alternating current):</b> the + and − ends keep swapping, so all free electrons wiggle back and forth together (never both ways at once). Wall sockets supply AC.</li>
+  </ul>
+  <figure class="pair">
+    <div>
+      <svg viewBox="0 0 220 120" aria-hidden="true">
+        <path class="orbit" d="M10 60H212"/>
+        <path class="wire" d="M10 28H212"/>
+        <text class="soft" x="212" y="112" text-anchor="end">time →</text>
+      </svg>
+      <p>DC: steady direction.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 220 120" aria-hidden="true">
+        <path class="orbit" d="M10 60H212"/>
+        <path class="wire" d="M10 60Q35 -10 60 60Q85 130 110 60Q135 -10 160 60Q185 130 210 60"/>
+        <text class="soft" x="212" y="112" text-anchor="end">time →</text>
+      </svg>
+      <p>AC: flips smoothly back and forth.</p>
+    </div>
+  </figure>
+  <p>In India, house AC completes <b>50 full cycles per second (50 Hz)</b>—meaning direction flips 100 times every second.</p>
+  <p><b>Why doesn't a filament bulb visibly flicker?</b> Bumping electrons heat the thin wire (filament) either way, and it stays hot during the tiny moments when current drops to zero. Power stations make AC by spinning magnets past wire coils; phone chargers turn that AC back into low-voltage DC.</p>
+
+  <h3>Why do power grids use high voltage?</h3>
+  <p>From Lesson 3, <code>P = V × I</code> (power = push × flow) and wire heat loss is <code>P_loss = I² × R</code>. To send the same power (say 2,300 W) down a 1 Ω cable, a higher voltage lets you send less current—and cutting current slashes wasted heat fast (half the current = 4× less heat).</p>
+
+  <figure id="power-demo">
+    <div class="route">
+      <p><b>High-voltage power line</b> — <span id="grid-sums">1,150 V × 2 A = 2,300 W</span><br>
+        <small>Drift speed: <span id="grid-drift">5× slower than home wire</span></small></p>
+      <canvas id="grid-road" role="img" aria-label="Power line carrying 2,300 W at high voltage and low current with few heat flashes"></canvas>
+      <p>Heat lost in a 1 Ω wire (<code>I²R</code>): <b id="grid-heat">4 W</b> <small id="grid-heat-ratio">(25× less than home wire)</small></p>
+      <div class="heat"><div id="grid-heat-bar" style="width: 4%"></div></div>
+    </div>
+    <div class="route">
+      <p><b>Home wire (230 V)</b> — 230 V × 10 A = 2,300 W</p>
+      <canvas id="home-road" role="img" aria-label="Home wire carrying 2,300 W at 230 V and 10 A with many heat flashes"></canvas>
+      <p>Heat lost in a 1 Ω wire (<code>I²R</code>): <b>100 W</b></p>
+      <div class="heat"><div style="width: 100%"></div></div>
+    </div>
+    <div class="controls">
+      <label for="line-volts"><b>Power line voltage: <span id="line-volts-value">1,150 V</span></b> Lower it to watch current and I²R heat rise</label>
+      <input type="range" id="line-volts" min="230" max="1150" step="230" value="1150">
+    </div>
+    <p id="power-caption" aria-live="polite"></p>
+    <div class="controls">
+      <button type="button" id="power-play">Pause</button>
     </div>
   </figure>
 
-  <h3>What changes when I zoom in or out?</h3>
+  <p>Real grids use far higher voltages—around 11,000 V on local distribution lines and hundreds of thousands of volts on long-distance towers. Near your neighbourhood, a <b>transformer</b> steps the voltage down to 230 V for homes.</p>
+  <figure>
+    <svg viewBox="0 0 320 88" aria-hidden="true">
+      <path class="wire" d="M70 58H262"/>
+      <rect class="house" x="4" y="36" width="66" height="44" rx="6"/><text x="37" y="63" text-anchor="middle">Station</text>
+      <rect class="house" x="130" y="36" width="98" height="44" rx="6"/><text x="179" y="63" text-anchor="middle">Transformer</text>
+      <rect class="house" x="262" y="36" width="54" height="44" rx="6"/><text x="289" y="63" text-anchor="middle">Home</text>
+      <text class="soft" x="100" y="24" text-anchor="middle">High V, low I</text>
+      <text class="soft" x="245" y="24" text-anchor="middle">230 V</text>
+    </svg>
+    <p>High voltage for long trips; 230 V for homes (still dangerous to touch).</p>
+  </figure>
+  <p><b>Why doesn't 11,000 V force a huge current through the grid line?</b> Because the line does not end in a plain wire—it feeds a transformer connected to the homes' appliances. Together, they act like a high resistance to the high-voltage line, so only the current needed by the homes flows.</p>
+</article>
+
+<article id="bonus-fields" class="bonus-article">
+  <p class="kicker">Bonus B — Optional detour</p>
+  <h2>Electric and magnetic fields</h2>
+  <p class="date">Electric fields return when you study MOSFET transistors</p>
+
+  <p class="key">Charges sitting still create electric fields. Moving charges (currents) also create magnetic fields.</p>
+
+  <h3>Electric field vs magnetic field</h3>
   <ul>
-    <li><b>Zoomed in:</b> every + and every − has its own tiny electric field.</li>
-    <li><b>Zoomed out, loose wire:</b> the + and − cancel out. There is no electric field around the wire.</li>
-    <li><b>Zoomed out, with current:</b> the free electrons drift the same way, so their tiny magnetic fields add up. Now there is a magnetic field around the wire.</li>
+    <li><b>Electric field (blue):</b> the invisible push-or-pull zone around every charge at all times. It pushes or pulls another charge—even if that charge is sitting still.</li>
+    <li><b>Magnetic field (purple):</b> appears when charges drift together (as current). It gives a <b>sideways</b> push to charges only when they are moving.</li>
   </ul>
+  <p>Together, they make up the <b>electromagnetic field</b>. (Note: people sometimes use "EMF" to mean <i>electromagnetic field</i> and sometimes <i>electromotive force</i>—another reason to spell out the exact term.)</p>
+
+  <h3>Zooming in vs zooming out of a copper wire</h3>
   <figure class="three">
     <div>
       <svg viewBox="0 0 140 140" aria-hidden="true">
@@ -772,15 +781,15 @@
         <circle class="house" cx="68" cy="68" r="56"/>
         <path class="electric" d="M60 58L68 58M56 68L62 74M46 72L46 80M36 68L30 74M32 58L24 58M36 48L30 42M46 44L46 36M56 48L62 42M102 80L110 80M98 88L104 94M90 92L90 100M82 88L76 94M78 80L70 80M82 72L76 66M90 68L90 60M98 72L104 66"/>
         <circle class="proton" cx="46" cy="58" r="10"/><path class="sign" d="M40 58H52M46 52V64"/>
-        <circle class="parcel" cx="90" cy="80" r="8"/>
+        <circle class="electron" cx="90" cy="80" r="8"/><path class="sign" d="M86 80H94" style="stroke-width:2.2"/>
       </svg>
-      <p><b>Zoomed in</b><br>Tiny electric fields</p>
+      <p><b>Zoomed in</b><br>Every + and − has its own electric field.</p>
     </div>
     <div>
       <svg viewBox="0 0 140 140" aria-hidden="true">
         <rect class="copper-wire" x="4" y="60" width="132" height="20" rx="4"/>
       </svg>
-      <p><b>Loose wire</b><br>They cancel out</p>
+      <p><b>Loose wire (0 A)</b><br>Charges cancel outside; random motion cancels magnetism.</p>
     </div>
     <div>
       <svg viewBox="0 0 140 140" aria-hidden="true">
@@ -792,641 +801,61 @@
         <path class="magnetic" d="M74 30A10 40 0 0 0 74 110"/><path class="magnetic-tip" d="M57 46L66 30L73 47Z"/>
         <path class="magnetic" d="M114 30A10 40 0 0 0 114 110"/><path class="magnetic-tip" d="M97 46L106 30L113 47Z"/>
       </svg>
-      <p><b>With current</b><br>Magnetic field</p>
-    </div>
-  </figure>
-  <p>It's like a crowd. If everyone walks in random directions, the crowd goes nowhere. If everyone walks the same way, the whole crowd moves.</p>
-
-  <h3>How fast does electricity travel?</h3>
-  <p>Two things move at very different speeds:</p>
-  <ul>
-    <li><b>The push</b> is super fast. It goes along the wire at close to the speed of light.</li>
-    <li><b>The electrons</b> are super slow. Each one usually drifts less than 1 mm in a second.</li>
-  </ul>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 100" aria-hidden="true">
-        <rect class="house" x="4" y="10" width="212" height="80" rx="12"/>
-        <path class="wire" d="M18 50H190"/><path class="arrow" d="M186 38L208 50L186 62Z"/>
-      </svg>
-      <p>The push gets to the far end almost at once.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 100" aria-hidden="true">
-        <rect class="house" x="4" y="10" width="212" height="80" rx="12"/>
-        <circle class="parcel" cx="26" cy="50" r="8"/><path class="wire" d="M37 50L45 50"/><path class="arrow" d="M45 56L56 50L45 44Z"/>
-      </svg>
-      <p>In that time, one electron has hardly moved.</p>
+      <p><b>With current</b><br>All drifting together creates a circular magnetic field.</p>
     </div>
   </figure>
 
-  <h3>If electrons are slow, why does a light come on at once?</h3>
-  <p>The light doesn't wait for electrons to come from the switch. The wire and the bulb are <b>already full</b> of electrons.</p>
-  <p>When I flip the switch, they all start moving together. The electrons already inside the bulb light it up.</p>
-  <figure>
-    <div>
-      <svg viewBox="0 0 320 100" aria-hidden="true">
-        <path class="house" d="M60 34H316V66H60Z"/>
-        <path class="wire" d="M4 50H20L46 26M52 50H60"/><circle class="arrow" cx="20" cy="50" r="4"/><circle class="arrow" cx="52" cy="50" r="4"/>
-        <circle class="glass off" cx="265" cy="50" r="34"/>
-        <circle class="electron" cx="78" cy="50" r="7"/>
-        <circle class="parcel" cx="112" cy="50" r="7"/>
-        <circle class="parcel" cx="146" cy="50" r="7"/>
-        <circle class="parcel" cx="180" cy="50" r="7"/>
-        <circle class="parcel" cx="214" cy="50" r="7"/>
-        <circle class="parcel" cx="248" cy="50" r="7"/>
-        <circle class="parcel" cx="282" cy="50" r="7"/>
-      </svg>
-      <p>Switch off. Electrons are already everywhere, even in the bulb.</p>
-      <svg class="next" viewBox="0 0 320 100" aria-hidden="true">
-        <path class="house" d="M60 34H316V66H60Z"/>
-        <path class="wire" d="M4 50H20L52 50M52 50H60"/><circle class="arrow" cx="20" cy="50" r="4"/><circle class="arrow" cx="52" cy="50" r="4"/>
-        <circle class="glass" cx="265" cy="50" r="34"/>
-        <path class="rays" d="M265 10V2M236 21L230 15M294 21L300 15M265 90V98M236 79L230 85M294 79L300 85"/>
-        <circle class="electron" cx="78" cy="50" r="7"/><path class="arrow" d="M89 44L99 50L89 56Z"/>
-        <circle class="parcel" cx="112" cy="50" r="7"/><path class="arrow" d="M123 44L133 50L123 56Z"/>
-        <circle class="parcel" cx="146" cy="50" r="7"/><path class="arrow" d="M157 44L167 50L157 56Z"/>
-        <circle class="parcel" cx="180" cy="50" r="7"/><path class="arrow" d="M191 44L201 50L191 56Z"/>
-        <circle class="parcel" cx="214" cy="50" r="7"/><path class="arrow" d="M225 44L235 50L225 56Z"/>
-        <circle class="parcel" cx="248" cy="50" r="7"/><path class="arrow" d="M259 44L269 50L259 56Z"/>
-        <circle class="parcel" cx="282" cy="50" r="7"/><path class="arrow" d="M293 44L303 50L293 56Z"/>
-      </svg>
-      <p>Switch on. They all move together. The first one is still near the switch, but the light is already on.</p>
+  <h3>Try all three effects</h3>
+  <p>Tabs 2 and 3 use <b>conventional current (+ to −)</b> with standard right-hand rules. A dot (•) means current comes towards you; a cross (×) means it goes away.</p>
+  <figure id="fields-demo">
+    <div class="controls tabs">
+      <button type="button" data-tab="0">Electric field</button>
+      <button type="button" data-tab="1">Magnetic field</button>
+      <button type="button" data-tab="2">Force on a wire</button>
     </div>
+    <svg viewBox="0 0 360 300" role="img" aria-label="Interactive diagram of an electric field, magnetic field around a wire, or force on a current-carrying wire"></svg>
+    <div class="controls">
+      <label for="fields-slider" id="fields-slider-label"><b>Source charge: +6 (relative units)</b></label>
+      <input type="range" id="fields-slider" min="-10" max="10" step="1" value="6">
+      <button type="button" id="fields-swap" hidden>Swap magnets</button>
+      <button type="button" id="fields-reset">Reset electron</button>
+    </div>
+    <p id="fields-caption" aria-live="polite"></p>
   </figure>
-  <p>It's like a bicycle chain. Push the pedal, and the back wheel turns at once. Every link moves together. No link has to race from the pedal to the wheel.</p>
-  <figure>
-    <div>
-      <svg viewBox="0 0 320 130" aria-hidden="true">
-        <circle class="house" cx="70" cy="52" r="26"/>
-        <circle class="house" cx="250" cy="52" r="14"/>
-        <path class="wire" d="M70 18L250 30A22 22 0 0 1 250 74L70 86A34 34 0 0 1 70 18Z"/>
-        <path class="shell small" pathLength="30" d="M70 18L250 30A22 22 0 0 1 250 74L70 86A34 34 0 0 1 70 18Z"/>
-        <path class="wire" d="M135 42H170M185 62H150"/><path class="arrow" d="M168 35L182 42L168 49ZM152 55L138 62L152 69Z"/>
-        <text x="70" y="118" text-anchor="middle">Pedal</text>
-        <text x="250" y="118" text-anchor="middle">Back wheel</text>
-      </svg>
-      <p>The links are the electrons. The pedal is the battery. The wheel is the bulb.</p>
-    </div>
-  </figure>
+  <p>The sideways push on a wire carrying current between magnets (Tab 3) is what turns an electric <b>motor</b>. Standing near a normal wire doesn't hurt you because its magnetic field is weak and doesn't pull on your body—shock only happens if you touch a bare live wire and current flows through you.</p>
 
-  <h3>Will an electron near the switch ever reach the bulb?</h3>
-  <p><b>With a battery, yes.</b> If it is drifting towards the bulb, it gets there in the end. But it can take hours to go just one metre.</p>
-  <p><b>In house wiring, no.</b> There, the push keeps changing direction, many times a second. So the electrons only jiggle back and forth. The jiggling is enough to light the bulb. This is called <a href="#ac-dc"><b>AC</b></a>.</p>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 100" aria-hidden="true">
-        <rect class="house" x="4" y="32" width="160" height="36"/>
-        <use href="#bulb" x="184" y="50"/>
-        <circle class="parcel" cx="50" cy="50" r="8"/><path class="wire" d="M62 50H92"/><path class="arrow" d="M90 42L104 50L90 58Z"/>
-      </svg>
-      <p>Battery. It creeps along one way.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 100" aria-hidden="true">
-        <rect class="house" x="4" y="32" width="160" height="36"/>
-        <use href="#bulb" x="184" y="50"/>
-        <circle class="parcel" cx="80" cy="50" r="8"/><path class="arrow" d="M92 42L106 50L92 58ZM68 42L54 50L68 58Z"/>
-      </svg>
-      <p>House wiring. It jiggles on the spot.</p>
-    </div>
-  </figure>
-
-  <h3 id="broken-loop">Why does the light go off when the loop breaks?</h3>
-  <p>The gap is full of air, and air is an insulator. The free electrons can't cross it, so they all stop, everywhere in the loop at once.</p>
-  <p>The battery is still pushing, but nothing flows. It's like a closed tap: the water still has pressure behind it, but none comes out.</p>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 110" aria-hidden="true">
-        <rect class="water" x="0" y="40" width="110" height="40"/>
-        <path class="wire" d="M0 40H220M0 80H220M110 34V14M90 14H130"/>
-        <rect class="arrow" x="104" y="34" width="12" height="52"/>
-      </svg>
-      <p>Closed tap. Pressure, but no flow.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 110" aria-hidden="true">
-        <path class="wire" d="M0 40H82V80H0M220 40H138V80H220"/>
-        <circle class="parcel" cx="18" cy="60" r="8"/>
-        <circle class="parcel" cx="42" cy="60" r="8"/>
-        <circle class="parcel" cx="66" cy="60" r="8"/>
-        <circle class="parcel" cx="154" cy="60" r="8"/>
-        <circle class="parcel" cx="178" cy="60" r="8"/>
-        <circle class="parcel" cx="202" cy="60" r="8"/>
-        <text x="110" y="65" text-anchor="middle">air</text>
-      </svg>
-      <p>Broken loop. Push, but no flow.</p>
-    </div>
-  </figure>
-  <ul>
-    <li><b>Voltage</b> is the push. It's still there.</li>
-    <li><b>Current</b> is the flow. It has stopped.</li>
-  </ul>
-  <p><a href="#lesson-1">Back to the loop in lesson 1</a></p>
-</article>
-
-<article id="ac-dc">
-  <h2>AC and DC</h2>
-  <p class="date">30 December 2026</p>
-
-  <p class="key">DC goes one way. AC goes back and forth.</p>
-
-  <h3>What is the difference?</h3>
-  <ul>
-    <li><b>DC</b> (direct current) always flows the same way. Batteries give DC.</li>
-    <li><b>AC</b> (alternating current) keeps swapping direction. Houses get AC.</li>
-  </ul>
-  <figure class="three">
-    <div>
-      <svg viewBox="0 0 140 120" aria-hidden="true">
-        <rect class="house" x="4" y="20" width="132" height="80" rx="10"/>
-        <circle class="parcel" cx="22" cy="42" r="7"/><path class="arrow" d="M33 35L46 42L33 49Z"/>
-        <circle class="parcel" cx="68" cy="42" r="7"/><path class="arrow" d="M79 35L92 42L79 49Z"/>
-        <circle class="parcel" cx="44" cy="78" r="7"/><path class="arrow" d="M55 71L68 78L55 85Z"/>
-        <circle class="parcel" cx="92" cy="78" r="7"/><path class="arrow" d="M103 71L116 78L103 85Z"/>
-      </svg>
-      <p><b>DC</b><br>Always one way</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 140 120" aria-hidden="true">
-        <rect class="house" x="4" y="20" width="132" height="80" rx="10"/>
-        <circle class="parcel" cx="22" cy="42" r="7"/><path class="arrow" d="M33 35L46 42L33 49Z"/>
-        <circle class="parcel" cx="68" cy="42" r="7"/><path class="arrow" d="M79 35L92 42L79 49Z"/>
-        <circle class="parcel" cx="44" cy="78" r="7"/><path class="arrow" d="M55 71L68 78L55 85Z"/>
-        <circle class="parcel" cx="92" cy="78" r="7"/><path class="arrow" d="M103 71L116 78L103 85Z"/>
-      </svg>
-      <p><b>AC, first</b><br>All go one way</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 140 120" aria-hidden="true">
-        <rect class="house" x="4" y="20" width="132" height="80" rx="10"/>
-        <circle class="parcel" cx="118" cy="42" r="7"/><path class="arrow" d="M107 35L94 42L107 49Z"/>
-        <circle class="parcel" cx="72" cy="42" r="7"/><path class="arrow" d="M61 35L48 42L61 49Z"/>
-        <circle class="parcel" cx="96" cy="78" r="7"/><path class="arrow" d="M85 71L72 78L85 85Z"/>
-        <circle class="parcel" cx="48" cy="78" r="7"/><path class="arrow" d="M37 71L24 78L37 85Z"/>
-      </svg>
-      <p><b>AC, next</b><br>All go back</p>
-    </div>
-  </figure>
-
-  <h3>Does AC flow both ways at the same time?</h3>
-  <p>No. The two directions <b>take turns</b>. All the free electrons go one way together, then they all go back.</p>
-  <p>If both ends pushed equally at the same time, the pushes would cancel out and nothing would flow.</p>
-  <p>Think of a hand saw. It goes forward, then back, and it cuts both ways. AC does its work in both directions too.</p>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 130" aria-hidden="true">
-        <path class="orbit" d="M10 60H212"/>
-        <path class="wire" d="M10 30H212"/>
-        <text x="212" y="124" text-anchor="end">time →</text>
-      </svg>
-      <p>DC. The push stays the same.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 130" aria-hidden="true">
-        <path class="orbit" d="M10 60H212"/>
-        <path class="wire" d="M10 60Q35 -16 60 60Q85 136 110 60Q135 -16 160 60Q185 136 210 60"/>
-        <text x="212" y="124" text-anchor="end">time →</text>
-      </svg>
-      <p>AC. The push goes one way, then the other.</p>
-    </div>
-  </figure>
-  <p>In India, AC does this back-and-forth 50 times every second. That is written as <b>50 Hz</b>.</p>
-
-  <h3>Why don't I see an old-style bulb flicker on AC?</h3>
-  <p>An old-style bulb has a very thin wire inside, called a <b>filament</b>. Moving electrons bump into its atoms and heat it up until it glows. Bumping makes heat in either direction, so the direction doesn't matter.</p>
-  <p>The current does stop for a tiny moment each time it turns around. But the filament stays hot, so it keeps glowing. It's like a hot pan: lift it off the flame for a moment, and it's still hot.</p>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 130" aria-hidden="true">
-        <rect class="hot" x="4" y="30" width="212" height="70" rx="8"/>
-        <path class="rays" d="M60 51L56 46M70 48L70 41M80 51L84 46M60 79L56 84M70 82L70 89M80 79L84 84"/>
-        <circle class="proton" cx="70" cy="65" r="14"/>
-        <path class="rays" d="M126 51L122 46M136 48L136 41M146 51L150 46M126 79L122 84M136 82L136 89M146 79L150 84"/>
-        <circle class="proton" cx="136" cy="65" r="14"/>
-        <path class="rays" d="M186 51L182 46M196 48L196 41M206 51L210 46M186 79L182 84M196 82L196 89M206 79L210 84"/>
-        <circle class="proton" cx="196" cy="65" r="14"/>
-        <circle class="parcel" cx="20" cy="65" r="7"/><path class="arrow" d="M31 58L44 65L31 72Z"/>
-        <circle class="parcel" cx="94" cy="65" r="7"/><path class="arrow" d="M103 60L113 65L103 70Z"/>
-        <circle class="parcel" cx="160" cy="65" r="7"/><path class="arrow" d="M169 60L179 65L169 70Z"/>
-      </svg>
-      <p>Inside the filament. Electrons bump into atoms and make heat.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 130" aria-hidden="true">
-        <path class="glow-line" d="M10 26Q35 18 60 26Q85 18 110 26Q135 18 160 26Q185 18 210 26"/>
-        <path class="orbit" d="M10 88H212"/>
-        <path class="wire" d="M10 88Q35 28 60 88Q85 148 110 88Q135 28 160 88Q185 148 210 88"/>
-      </svg>
-      <p>The current (bottom) keeps turning around. The glow (top) hardly changes.</p>
-    </div>
-  </figure>
-
-  <h3>Where does AC come from?</h3>
-  <p>From a power station. A big magnet spins past coils of wire. As it turns, the push in the wire keeps flipping direction.</p>
-  <p>Phones need DC, so a phone charger turns AC into DC.</p>
-</article>
-
-<article id="batteries">
-  <h2>Batteries</h2>
-  <p class="date">30 December 2026</p>
-
-  <p class="key">A battery is not a tank full of electrons. Its chemicals make the push.</p>
-
-  <h3>How does a battery keep its − side crowded?</h3>
-  <p>The − side only has a tiny number of extra electrons. A <b>chemical reaction</b> keeps topping it up.</p>
-  <ul>
-    <li>On the − side of an AA battery, a metal called <b>zinc</b> gives electrons away.</li>
-    <li>On the + side, a different chemical takes electrons in.</li>
-  </ul>
-  <figure>
-    <div>
-      <svg viewBox="0 0 320 180" aria-hidden="true">
-        <path class="wire" d="M70 138H24V24H296V138H250"/>
-        <rect class="house" x="70" y="106" width="180" height="64" rx="6"/>
-        <path class="orbit" d="M160 106V170"/>
-        <circle class="parcel" cx="24" cy="112" r="7"/><path class="arrow" d="M31 99L24 87L17 99Z"/>
-        <circle class="parcel" cx="24" cy="66" r="7"/><path class="arrow" d="M31 53L24 41L17 53Z"/>
-        <circle class="parcel" cx="60" cy="24" r="7"/><path class="arrow" d="M73 31L85 24L73 17Z"/>
-        <circle class="parcel" cx="140" cy="24" r="7"/><path class="arrow" d="M153 31L165 24L153 17Z"/>
-        <circle class="parcel" cx="220" cy="24" r="7"/><path class="arrow" d="M233 31L245 24L233 17Z"/>
-        <circle class="parcel" cx="296" cy="56" r="7"/><path class="arrow" d="M289 69L296 81L303 69Z"/>
-        <circle class="parcel" cx="296" cy="104" r="7"/><path class="arrow" d="M289 117L296 129L303 117Z"/>
-        <text x="115" y="133" text-anchor="middle">− side</text>
-        <text x="115" y="155" text-anchor="middle">gives</text>
-        <text x="205" y="133" text-anchor="middle">+ side</text>
-        <text x="205" y="155" text-anchor="middle">takes</text>
-      </svg>
-      <p>For every electron that leaves the − side, one comes in at the + side.</p>
-    </div>
-  </figure>
-
-  <h3>Why does an unused battery last for years?</h3>
-  <p>With no loop, the extra electrons have nowhere to go. They push back, and the reaction almost stops. When I close the loop, electrons leave, and the reaction starts again.</p>
-  <p>It's like a kitchen that only cooks when there's an order.</p>
-
-  <h3>Why does a battery run out?</h3>
-  <p>Because its <b>chemicals</b> get used up, not its electrons. A dead battery has as many electrons as a new one. The kitchen closes when the ingredients run out.</p>
-  <figure class="three">
-    <div>
-      <svg viewBox="0 0 140 140" aria-hidden="true">
-        <rect class="cap" x="58" y="10" width="24" height="12"/>
-        <rect class="house" x="34" y="22" width="72" height="106" rx="6"/>
-        <path class="chemical" d="M36 34H104V126H36Z"/>
-        <circle class="parcel" cx="54" cy="48" r="6"/>
-        <circle class="parcel" cx="86" cy="48" r="6"/>
-        <circle class="parcel" cx="54" cy="76" r="6"/>
-        <circle class="parcel" cx="86" cy="76" r="6"/>
-        <circle class="parcel" cx="54" cy="104" r="6"/>
-        <circle class="parcel" cx="86" cy="104" r="6"/>
-      </svg>
-      <p><b>New</b><br>Lots of chemicals</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 140 140" aria-hidden="true">
-        <rect class="cap" x="58" y="10" width="24" height="12"/>
-        <rect class="house" x="34" y="22" width="72" height="106" rx="6"/>
-        <path class="chemical" d="M36 82H104V126H36Z"/>
-        <circle class="parcel" cx="54" cy="48" r="6"/>
-        <circle class="parcel" cx="86" cy="48" r="6"/>
-        <circle class="parcel" cx="54" cy="76" r="6"/>
-        <circle class="parcel" cx="86" cy="76" r="6"/>
-        <circle class="parcel" cx="54" cy="104" r="6"/>
-        <circle class="parcel" cx="86" cy="104" r="6"/>
-      </svg>
-      <p><b>Half used</b><br>Fewer chemicals</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 140 140" aria-hidden="true">
-        <rect class="cap" x="58" y="10" width="24" height="12"/>
-        <rect class="house" x="34" y="22" width="72" height="106" rx="6"/>
-        <circle class="parcel" cx="54" cy="48" r="6"/>
-        <circle class="parcel" cx="86" cy="48" r="6"/>
-        <circle class="parcel" cx="54" cy="76" r="6"/>
-        <circle class="parcel" cx="86" cy="76" r="6"/>
-        <circle class="parcel" cx="54" cy="104" r="6"/>
-        <circle class="parcel" cx="86" cy="104" r="6"/>
-      </svg>
-      <p><b>Dead</b><br>Chemicals used up</p>
-    </div>
-  </figure>
-  <p>The yellow electrons stay the same. Only the blue chemicals go down.</p>
-
-  <h3>Can I charge a battery again?</h3>
-  <p>Using a battery changes its chemicals into other chemicals. Charging tries to change them back.</p>
-  <ul>
-    <li><b>Rechargeable battery: yes.</b> Its chemicals can change back. It's like melted ice: I can freeze it again.</li>
-    <li><b>Ordinary AA battery: no.</b> Its chemicals don't change back properly. It's like a cooked egg: I can't uncook it.</li>
-  </ul>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 120" aria-hidden="true">
-        <rect class="cap" x="32" y="14" width="18" height="10"/>
-        <rect class="house" x="16" y="24" width="50" height="82" rx="5"/>
-        <path class="chemical" d="M18 34H64V104H18Z"/>
-        <rect class="cap" x="170" y="14" width="18" height="10"/>
-        <rect class="house" x="154" y="24" width="50" height="82" rx="5"/>
-        <path class="wire" d="M80 48H126"/><path class="arrow" d="M124 40L140 48L124 56Z"/>
-        <path class="wire" d="M140 82H94"/><path class="arrow" d="M96 74L80 82L96 90Z"/>
-      </svg>
-      <p>Rechargeable. It can go both ways.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 120" aria-hidden="true">
-        <rect class="cap" x="32" y="14" width="18" height="10"/>
-        <rect class="house" x="16" y="24" width="50" height="82" rx="5"/>
-        <path class="chemical" d="M18 34H64V104H18Z"/>
-        <rect class="cap" x="170" y="14" width="18" height="10"/>
-        <rect class="house" x="154" y="24" width="50" height="82" rx="5"/>
-        <path class="wire" d="M80 65H126"/><path class="arrow" d="M124 57L140 65L124 73Z"/>
-      </svg>
-      <p>Ordinary AA. It only goes one way.</p>
-    </div>
-  </figure>
-
-  <h3>What if I put an ordinary AA in a charger?</h3>
-  <p>The energy has to go somewhere, so it makes gas and heat inside. The battery is sealed, so the gas can't get out. Pressure builds up, and the battery can leak or burst.</p>
-  <div class="warning">
-    <p><b>Only charge batteries that say "rechargeable" or "Ni-MH" on the label.</b> They usually say 1.2 V too.</p>
-    <p>Using an ordinary AA in a torch or a circuit is safe. Only charging it is the problem.</p>
+  <div class="note">
+    <p><b>Next on the path to chips</b></p>
+    <ol>
+      <li><b>Resistors, voltage dividers &amp; capacitors</b> — storing energy in electric fields</li>
+      <li><b>Diodes &amp; P-N junctions</b> — doped silicon controlling current direction</li>
+      <li><b>Transistors (MOSFETs)</b> — an electric field switching silicon on and off</li>
+      <li><b>Logic gates → Binary → Integrated circuits (chips)</b></li>
+    </ol>
   </div>
-</article>
-
-<article id="ohms-law">
-  <h2>Ohm's law in real life</h2>
-  <p class="date">30 December 2026</p>
-
-  <p class="key">I = V ÷ R. Flow = push ÷ how hard it is to get through.</p>
-
-  <h3>What does it look like inside a wire?</h3>
-  <p>This is a piece of copper wire. The + ions stay in place. The yellow − electrons can move.</p>
-  <figure id="wire-demo">
-    <canvas role="img" aria-label="Electrons drifting through copper ions, from the minus end of a battery to the plus end"></canvas>
-    <div class="controls">
-      <label for="volts"><b>Voltage: <span id="volts-value">6 V</span></b> How hard each electron is pushed</label>
-      <input type="range" id="volts" min="0" max="9" step="1" value="6">
-      <label for="ohms"><b>Resistance: <span id="ohms-value">3 Ω</span></b> How much electrons bump into ions</label>
-      <input type="range" id="ohms" min="1" max="10" step="1" value="3">
-      <p class="result"><b>Current: <output id="amps-value" for="volts ohms">6 V ÷ 3 Ω = 2 A</output></b> How many electrons pass one spot each second</p>
-      <button type="button">Pause</button>
-    </div>
-  </figure>
-  <p>Try these:</p>
-  <ul>
-    <li><b>Turn up the voltage.</b> The push is harder, so electrons drift faster.</li>
-    <li><b>Turn up the resistance.</b> Electrons bump more, so they drift slower.</li>
-    <li><b>Set the voltage to 0.</b> Electrons only jiggle on the spot, so there is no current.</li>
-  </ul>
-  <p>This is a simple picture. Real electrons jiggle much faster and drift much slower.</p>
-
-  <h3>What is each part?</h3>
-  <ul>
-    <li><b>V, voltage:</b> the push.</li>
-    <li><b>R, resistance:</b> how hard it is to get through.</li>
-    <li><b>I, current:</b> how much flows.</li>
-  </ul>
-
-  <h3>Is an amp the same as current?</h3>
-  <p>Almost. <b>Current</b> is the thing I measure. An <b>amp</b> is the unit I measure it in. It's like distance and km.</p>
-  <ul>
-    <li><b>Voltage:</b> letter V, unit volt (V)</li>
-    <li><b>Current:</b> letter I, unit amp (A)</li>
-    <li><b>Resistance:</b> letter R, unit ohm (Ω)</li>
-  </ul>
-  <p>Small currents are measured in <b>milliamps</b> (mA). 1 A = 1,000 mA.</p>
-
-  <h3>What does this look like at home?</h3>
-  <p>A socket in India always gives about the same push: 230 V. The thing I plug in decides how much current flows.</p>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 110" aria-hidden="true">
-        <rect class="house" x="4" y="30" width="58" height="50" rx="6"/><text x="33" y="61" text-anchor="middle">230 V</text>
-        <path class="wire" style="stroke-width:16" d="M66 55H116"/><path class="arrow" d="M115 35L140 55L115 75Z"/>
-        <rect class="house" x="146" y="30" width="70" height="50" rx="6"/><text x="181" y="61" text-anchor="middle">Heater</text>
-      </svg>
-      <p>Room heater. Low resistance, so a big current.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 110" aria-hidden="true">
-        <rect class="house" x="4" y="30" width="58" height="50" rx="6"/><text x="33" y="61" text-anchor="middle">230 V</text>
-        <path class="wire" style="stroke-width:2" d="M66 55H128"/><path class="arrow" d="M127 49L140 55L127 61Z"/>
-        <rect class="house" x="146" y="30" width="70" height="50" rx="6"/><text x="181" y="61" text-anchor="middle">Charger</text>
-      </svg>
-      <p>Phone charger. Only a tiny current.</p>
-    </div>
-  </figure>
-  <ul>
-    <li><b>Room heater:</b> 230 V ÷ 23 Ω = 10 A</li>
-    <li><b>Small torch:</b> 3 V ÷ 10 Ω = 0.3 A</li>
-  </ul>
-
-  <h3>What does a multimeter tell me about resistance?</h3>
-  <ul>
-    <li><b>Infinite</b> (often shown as OL or 1): the path is broken. No current can flow.</li>
-    <li><b>Close to 0:</b> the path is clear and joined.</li>
-  </ul>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 140" aria-hidden="true">
-        <path class="wire" d="M20 128H92M128 128H200" style="stroke-width:8"/>
-        <path class="pointer lead" d="M92 74L36 126M128 74L184 126"/>
-        <rect class="cell" x="66" y="4" width="88" height="72" rx="8"/><rect class="house" x="76" y="14" width="68" height="34" rx="3"/>
-        <text x="110" y="37" text-anchor="middle">OL</text>
-      </svg>
-      <p>Broken wire. Infinite resistance.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 140" aria-hidden="true">
-        <path class="wire" d="M20 128H200" style="stroke-width:8"/>
-        <path class="pointer lead" d="M92 74L36 126M128 74L184 126"/>
-        <rect class="cell" x="66" y="4" width="88" height="72" rx="8"/><rect class="house" x="76" y="14" width="68" height="34" rx="3"/>
-        <text x="110" y="37" text-anchor="middle">0.0</text>
-      </svg>
-      <p>Good wire. Almost no resistance.</p>
-    </div>
-  </figure>
-  <p>So infinite resistance is the opposite of 0 resistance. Think of a road: infinite means it's blocked, and 0 means it's empty and open.</p>
-  <div class="warning">
-    <p><b>Switch off and disconnect the power before measuring resistance.</b> Don't put the multimeter in a house socket while I'm learning.</p>
-  </div>
-
-  <h3>Do more bulbs always mean less current?</h3>
-  <p>Only when they are in <b>one loop</b>, one after another. Each bulb adds resistance, so less current flows.</p>
-  <p>Lights in a house are on <b>separate branches</b>. Each one gets the full push, so they don't dim each other.</p>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 160" aria-hidden="true">
-        <path class="wire" d="M30 62V40H50M90 40H100M140 40H150M190 40H208V146H30V130"/>
-        <use href="#battery" x="30" y="100"/>
-        <use href="#bulb" class="dim" transform="translate(70 40) rotate(90)"/>
-        <use href="#bulb" class="dim" transform="translate(120 40) rotate(90)"/>
-        <use href="#bulb" class="dim" transform="translate(170 40) rotate(90)"/>
-      </svg>
-      <p>One loop. The bulbs share the push.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 160" aria-hidden="true">
-        <path class="wire" d="M30 60V26H190M30 128V146H190M90 26V72M90 100V146M140 26V72M140 100V146M190 26V72M190 100V146"/>
-        <use href="#battery" x="30" y="98"/>
-        <use href="#bulb" transform="translate(90 86) scale(.7)"/>
-        <use href="#bulb" transform="translate(140 86) scale(.7)"/>
-        <use href="#bulb" transform="translate(190 86) scale(.7)"/>
-      </svg>
-      <p>Separate branches. Each gets the full push.</p>
-    </div>
-  </figure>
-
-  <h3>Do bulbs "draw" volts?</h3>
-  <p>Not really. Voltage is a push, and bulbs don't pull it in. In one loop, the push is <b>shared out</b> between them.</p>
-  <p>Think of a slide 9 steps high, split into three equal slides. Each one drops 3 steps. In the same way, three equal bulbs on a 9 V battery use 3 V each.</p>
-  <figure>
-    <div>
-      <svg viewBox="0 0 320 184" aria-hidden="true">
-        <path class="wire" d="M12 32H42L112 77H132L202 122H222L292 167H316"/>
-        <text x="27" y="22" text-anchor="middle">9 V</text>
-        <text x="122" y="67" text-anchor="middle">6 V</text>
-        <text x="212" y="112" text-anchor="middle">3 V</text>
-        <text x="302" y="157" text-anchor="middle">0 V</text>
-        <text x="26" y="84">Bulb 1</text>
-        <text x="116" y="129">Bulb 2</text>
-        <text x="206" y="174">Bulb 3</text>
-      </svg>
-      <p>Each bulb uses up 3 V of the push. By the end, all 9 V is used.</p>
-    </div>
-  </figure>
-
-  <h3>Why do big power lines use such a high voltage?</h3>
-  <p>Current means the same thing here: how much charge flows through the wire each second.</p>
-  <p><b>Power = push × flow.</b> So I can send the same power in two ways: a small push with a big flow, or a big push with a small flow.</p>
-  <p>Here is a power line, with a home wire below it. Both deliver the same energy. The + ions stay in place, and the yellow − electrons drift past them.</p>
-  <figure id="power-demo">
-    <div class="route">
-      <p><b>Power line</b><br><span id="grid-sums">1,150 V × 2 A = 2,300 W</span></p>
-      <canvas id="grid-road" role="img" aria-label="Power line: a slow drift, with each electron carrying a lot of energy"></canvas>
-      <p>Energy boxes delivered: <span id="grid-delivered">0</span></p>
-      <p>Heat wasted in the wire: <b id="grid-heat">4 W</b></p>
-      <div class="heat"><div id="grid-heat-bar" style="width: 4%"></div></div>
-    </div>
-    <div class="route">
-      <p><b>Home wire</b><br>230 V × 10 A = 2,300 W</p>
-      <canvas id="home-road" role="img" aria-label="Home wire: a fast drift, with each electron carrying a little energy"></canvas>
-      <p>Energy boxes delivered: <span id="home-delivered">0</span></p>
-      <p>Heat wasted in the wire: <b>100 W</b></p>
-      <div class="heat"><div style="width: 100%"></div></div>
-    </div>
-    <div class="controls">
-      <label for="line-volts"><b>Power line voltage: <span id="line-volts-value">1,150 V</span></b> Turn it down and watch the heat go up</label>
-      <input type="range" id="line-volts" min="230" max="1150" step="230" value="1150">
-    </div>
-    <p id="power-caption" aria-live="polite"></p>
-    <div class="controls">
-      <button type="button" id="power-view">Show vans and bikes</button>
-      <button type="button" id="power-play">Pause</button>
-    </div>
-  </figure>
-  <p>It's like delivering 10 parcels. I can send 2 vans with 5 parcels each, or 10 bikes with 1 parcel each. Voltage is how much each one carries. Current is how many go past each second.</p>
-  <p>Both send the same power, 2,300 W. That's enough to run one room heater. But the power line needs less current, so there is less bumping inside the wire and less energy is wasted as heat.</p>
-  <p>The heat numbers are for the same wire, with a resistance of 1 Ω.</p>
-  <p>I used small numbers to keep it simple. Real power lines go much higher: about 11,000 V on local lines, and hundreds of thousands of volts on the big towers.</p>
-  <p>That voltage is far too high for a home. So near my house, a <b>transformer</b> brings it down to about 230 V. That is still dangerous to touch.</p>
-  <figure>
-    <div>
-      <svg viewBox="0 0 320 90" aria-hidden="true">
-        <path class="wire" d="M70 60H262"/>
-        <rect class="house" x="4" y="38" width="66" height="44" rx="6"/><text x="37" y="65" text-anchor="middle">Station</text>
-        <rect class="house" x="130" y="38" width="98" height="44" rx="6"/><text x="179" y="65" text-anchor="middle">Transformer</text>
-        <rect class="house" x="262" y="38" width="54" height="44" rx="6"/><text x="289" y="65" text-anchor="middle">Home</text>
-        <text x="100" y="24" text-anchor="middle">High voltage</text>
-        <text x="245" y="24" text-anchor="middle">230 V</text>
-      </svg>
-      <p>High voltage for the long trip. Lower voltage for my home.</p>
-    </div>
-  </figure>
-
-  <h3>What is the energy each electron carries?</h3>
-  <p>The electron itself is the same everywhere. Its energy comes from <b>how hard it is pushed</b>. So a higher voltage means each electron can deliver more energy.</p>
-  <p>Think of a bucket of water falling on a water wheel. Drop the same bucket from higher up, and it hits the wheel harder.</p>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 190" aria-hidden="true">
-        <path class="wire" d="M60 75H104"/>
-        <rect class="lane" x="60" y="166" width="30" height="20"/>
-        <rect class="lane" x="60" y="144" width="30" height="20"/>
-        <rect class="lane" x="60" y="122" width="30" height="20"/>
-        <rect class="lane" x="60" y="100" width="30" height="20"/>
-        <rect class="lane" x="60" y="78" width="30" height="20"/>
-        <path class="water" d="M86 53H118L114 75H90Z"/><path class="wire" d="M84 45H120L114 75H90Z"/>
-        <path class="electric" d="M128 83V108"/><path class="electric-tip" d="M120 106H136L128 120Z"/>
-        <circle class="house" cx="146" cy="154" r="28"/><path class="pointer" d="M118 154H174M146 126V182M126 134L166 174M166 134L126 174"/>
-      </svg>
-      <p>Low drop, small hit. Like a low voltage.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 190" aria-hidden="true">
-        <path class="wire" d="M60 31H104"/>
-        <rect class="lane" x="60" y="166" width="30" height="20"/>
-        <rect class="lane" x="60" y="144" width="30" height="20"/>
-        <rect class="lane" x="60" y="122" width="30" height="20"/>
-        <rect class="lane" x="60" y="100" width="30" height="20"/>
-        <rect class="lane" x="60" y="78" width="30" height="20"/>
-        <rect class="lane" x="60" y="56" width="30" height="20"/>
-        <rect class="lane" x="60" y="34" width="30" height="20"/>
-        <path class="water" d="M86 9H118L114 31H90Z"/><path class="wire" d="M84 1H120L114 31H90Z"/>
-        <path class="electric" d="M128 39V108"/><path class="electric-tip" d="M120 106H136L128 120Z"/>
-        <circle class="house" cx="146" cy="154" r="28"/><path class="pointer" d="M118 154H174M146 126V182M126 134L166 174M166 134L126 174"/>
-        <path class="electric" d="M112 126L98 118M116 116L108 102M150 116L158 102M160 122L176 114"/>
-      </svg>
-      <p>High drop, big hit. Like a high voltage.</p>
-    </div>
-  </figure>
-  <ul>
-    <li><b>Voltage</b> is the height of the drop.</li>
-    <li><b>Current</b> is how many buckets fall each second.</li>
-  </ul>
-
-  <h3>If the push is so big, why is the current in grid wires low?</h3>
-  <p>Because the <b>homes</b> decide how much energy is needed. The line only has to deliver that much.</p>
-  <p>Say some homes need 2,300 W:</p>
-  <figure class="pair">
-    <div>
-      <svg viewBox="0 0 220 110" aria-hidden="true">
-        <rect class="house" x="4" y="30" width="80" height="50" rx="6"/><text x="44" y="61" text-anchor="middle">230 V</text>
-        <path class="wire" style="stroke-width:16" d="M88 55H126"/><path class="arrow" d="M125 35L150 55L125 75Z"/>
-        <rect class="house" x="156" y="30" width="60" height="50" rx="6"/><text x="186" y="61" text-anchor="middle">Homes</text>
-      </svg>
-      <p>230 V needs 10 A.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 220 110" aria-hidden="true">
-        <rect class="house" x="4" y="30" width="80" height="50" rx="6"/><text x="44" y="61" text-anchor="middle">11,000 V</text>
-        <path class="wire" style="stroke-width:2" d="M88 55H138"/><path class="arrow" d="M137 49L150 55L137 61Z"/>
-        <rect class="house" x="156" y="30" width="60" height="50" rx="6"/><text x="186" y="61" text-anchor="middle">Homes</text>
-      </svg>
-      <p>11,000 V needs only about 0.2 A.</p>
-    </div>
-  </figure>
-  <p>But doesn't a big push make a big flow? Only if the path is easy. The line doesn't end in a plain wire. It ends in a transformer, which lets through only as much current as the homes need. So to the line, it acts like a very narrow pipe.</p>
-  <p>"Low" means low for the power it delivers. Big lines that feed cities still carry hundreds of amps. At 230 V, they would need hundreds of times more.</p>
-
-  <h3>My practice questions</h3>
-  <ol>
-    <li>A 12 V battery is connected to a 4 Ω lamp. How much current flows?</li>
-    <li>Now two of those lamps are in one loop. How much current flows?</li>
-    <li>I take a bulb out of its holder and measure it. The multimeter says infinite. What does that tell me?</li>
-  </ol>
 </article>
 
 </main>
 </div>
 
 <script>
-  // Builds the lesson list from the headings, so it never needs editing.
+  // Builds the lesson list automatically from the <article> headings.
   const list = document.getElementById("lesson-list");
+  let markedBonus = false;
   for (const lesson of document.querySelectorAll("main article")) {
     const link = document.createElement("a");
     link.href = "#" + lesson.id;
-    link.textContent = lesson.querySelector("h2").textContent;
+    const kicker = lesson.querySelector(".kicker");
+    const title = lesson.querySelector("h2").textContent;
+    link.textContent = kicker ? `${kicker.textContent.split("—")[0].trim()}: ${title}` : title;
     const item = document.createElement("li");
+    if (lesson.classList.contains("bonus-article")) {
+      item.classList.add("bonus");
+      if (!markedBonus) {
+        item.classList.add("bonus-start");
+        markedBonus = true;
+      }
+    }
     item.append(link);
     list.append(item);
   }
@@ -1434,5 +863,6 @@
 <script src="fields.js"></script>
 <script src="ohms-law.js"></script>
 <script src="power-lines.js"></script>
+<script src="glossary.js"></script>
 </body>
 </html>

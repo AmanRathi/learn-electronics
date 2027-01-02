@@ -1,10 +1,14 @@
-// The moving picture of an electric field, a magnetic field and the force on a wire.
+// Interactive diagram of an electric field, a magnetic field around a wire,
+// and the Lorentz force on a current-carrying wire.
+// Tabs 2 and 3 use conventional current (+ to −) with standard right-hand rules.
 (() => {
   const box = document.getElementById("fields-demo");
+  if (!box) return;
   const svg = box.querySelector("svg");
   const slider = document.getElementById("fields-slider");
   const sliderLabel = document.getElementById("fields-slider-label");
   const swapButton = document.getElementById("fields-swap");
+  const resetButton = document.getElementById("fields-reset");
   const caption = document.getElementById("fields-caption");
   const tabs = [...box.querySelectorAll("[data-tab]")];
 
@@ -12,11 +16,11 @@
   const HEIGHT = 300;
   const CENTER_X = WIDTH / 2;
   const CENTER_Y = HEIGHT / 2;
-  const TOUCHING = 42; // how close the electron can get to the middle charge
-  const STEP = 1 / 60; // seconds
+  const TOUCHING = 42;
+  const STEP = 1 / 60;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let amount = 6; // the charge or the current, from the slider
+  let amount = 6; // relative charge (Tab 1) or current in amps (Tabs 2 & 3)
   let scene;
   let visible = false;
   let running = false;
@@ -32,7 +36,6 @@
     return node;
   }
 
-  // The shape of an arrow, with an open head that ends at (x2, y2).
   function arrow(x1, y1, x2, y2, head) {
     const angle = Math.atan2(y2 - y1, x2 - x1);
     const side = (turn) =>
@@ -43,7 +46,7 @@
   const moveTo = (node, x, y, turn = 0) =>
     node.setAttribute("transform", `translate(${x} ${y}) rotate(${turn})`);
 
-  // A wire seen from its cut end. A dot means current comes towards you, a cross means away.
+  // Wire end-on view. Dot = conventional current towards you; cross = away.
   function addWire() {
     const wire = { body: add("circle", { class: "proton", r: 20 }), mark: add("path", { class: "sign" }) };
     wire.update = () => {
@@ -60,7 +63,7 @@
   }
 
   const describeCurrent = () =>
-    amount === 0 ? "0" : `${Math.abs(amount)}, ${amount > 0 ? "towards you" : "away from you"}`;
+    amount === 0 ? "0 A" : `${Math.abs(amount)} A, ${amount > 0 ? "towards you" : "away from you"}`;
 
   function electricScene() {
     const arrows = [];
@@ -77,8 +80,8 @@
     const electron = { x: 300, y: 54, held: false };
     ball.append(
       add("circle", { class: "grab-area", r: 30 }),
-      add("circle", { class: "parcel", r: 15 }),
-      add("path", { class: "filament", d: "M-7 0H7", "stroke-width": 3 }),
+      add("circle", { class: "electron-ring", r: 15 }),
+      add("path", { class: "sign", d: "M-7 0H7", "stroke-width": 3 }),
     );
 
     const drag = (event) => {
@@ -99,19 +102,25 @@
     }
 
     return {
+      reset() {
+        electron.x = 300;
+        electron.y = 54;
+        electron.held = false;
+      },
       update() {
-        sliderLabel.innerHTML = `<b>Charge in the middle: ${amount > 0 ? "+" : amount < 0 ? "−" : ""}${Math.abs(amount)}</b> Left is −, right is +`;
+        sliderLabel.innerHTML = `<b>Source charge: ${amount > 0 ? "+" : amount < 0 ? "−" : ""}${Math.abs(amount)} (relative units)</b> Left is −, right is +`;
         caption.textContent =
           amount > 0
-            ? "The middle is +, so it pulls the − electron in. Drag the electron far away and let go. The pull is weaker there."
+            ? electron.stuck
+              ? "The − electron is pulled right up against the + source charge (red arrow stops at contact). Drag it away or click Reset electron to test the weaker pull at a distance."
+              : "Blue arrows show the electric field (pointing away from +). It pulls the negative electron in; red shows the force. Drag the electron farther away to see the force drop with distance."
             : amount < 0
-              ? "The middle is now −, the same as the electron. Same kinds push apart."
-              : "There is no charge in the middle, so there is no field and no push.";
+              ? "The source charge is now negative, so the electric field points inward and the force pushes the negative electron away."
+              : "Zero charge in the center: no electric field and no force on the electron.";
         middle.setAttribute("class", amount > 0 ? "proton" : amount < 0 ? "electron" : "neutron");
         const sign = amount ? `M${CENTER_X - 10} ${CENTER_Y}h20` : "";
         middleSign.setAttribute("d", sign + (amount > 0 ? `M${CENTER_X} ${CENTER_Y - 10}v20` : ""));
         for (const { x, y, distance, node } of arrows) {
-          // The field points away from + and towards −, and is stronger close in.
           const size = Math.min(40, (Math.abs(amount) * 10000) / distance ** 2 + 8) / 2;
           const reach = (Math.sign(amount) * size) / distance;
           const dx = (x - CENTER_X) * reach;
@@ -132,7 +141,9 @@
         electron.y = clamp(CENTER_Y + away[1] * distance, 16, HEIGHT - 16);
         electron.away = away;
         electron.push = push;
+        const wasStuck = electron.stuck;
         electron.stuck = distance <= TOUCHING && push < 0;
+        if (electron.stuck !== wasStuck) this.update();
       },
       draw() {
         const { x, y, away, push, stuck } = electron;
@@ -169,18 +180,17 @@
     return {
       update() {
         wire.update();
-        sliderLabel.innerHTML = `<b>Current: ${describeCurrent()}</b> Left is away from you, right is towards you`;
+        sliderLabel.innerHTML = `<b>Conventional current: ${describeCurrent()}</b> Left is away, right is towards you`;
         caption.textContent = amount
-          ? `This is the cut end of a wire, with small compasses around it. The current makes a magnetic field that circles the wire, so the compasses turn. ${
+          ? `Cut end of a wire using conventional current (+ to −). Compasses align with the circular magnetic field around it (right-hand rule: thumb along current, fingers curl with field). ${
               amount > 0
-                ? "The dot means the current comes towards you."
-                : "The cross means the current goes away from you. The circle has reversed."
+                ? "Dot (•) = current towards you (counter-clockwise)."
+                : "Cross (×) = current away from you (clockwise)."
             }`
-          : "There is no current, so the wire has no magnetic field. Every compass just points north.";
+          : "0 A: no current, so no wire magnetic field. Every compass just points north (Earth's weak field).";
       },
       step() {
         for (const needle of needles) {
-          // The wire's field circles around it. The Earth's weak field points up, to the north.
           const field = (amount * 30) / needle.radius ** 2;
           const fieldX = (needle.y - CENTER_Y) * field;
           const fieldY = -(needle.x - CENTER_X) * field - 0.5;
@@ -207,7 +217,6 @@
     let northIsLeft = true;
     let offset = 0;
     let speed = 0;
-    // Positive means up.
     const push = () => amount * (northIsLeft ? 1 : -1);
 
     return {
@@ -216,10 +225,10 @@
       },
       update() {
         wire.update();
-        sliderLabel.innerHTML = `<b>Current: ${describeCurrent()}</b> Left is away from you, right is towards you`;
+        sliderLabel.innerHTML = `<b>Conventional current: ${describeCurrent()}</b> Left is away, right is towards you`;
         caption.textContent = amount
-          ? `The wire carries a current inside the magnets' field, so it is pushed ${push() > 0 ? "up" : "down"}. Reverse the current or swap the magnets, and the push reverses too.`
-          : "The magnets are still there, but no current flows. So the wire feels no push.";
+          ? `Purple arrows show the magnets' field (N → S). With conventional current flowing in that field, the wire feels a sideways magnetic force pushing it ${push() > 0 ? "up" : "down"} (red arrow).`
+          : "Magnets are still there, but current is 0 A, so the magnetic force on the wire is zero.";
         magnets.forEach(({ block, letter }, i) => {
           const north = (i === 0) === northIsLeft;
           block.setAttribute("class", north ? "north" : "south");
@@ -256,6 +265,7 @@
     scene = scenes[index]();
     tabs.forEach((tab, i) => tab.setAttribute("aria-pressed", i === index));
     swapButton.hidden = !scene.swap;
+    if (resetButton) resetButton.hidden = !scene.reset;
     refresh();
   }
 
@@ -270,10 +280,9 @@
       running = false;
       return;
     }
-    // Fixed steps, so it runs at the same speed on every screen.
     let steps = Math.min(5, Math.floor((time - lastTime) / 1000 / STEP));
     if (steps > 0) lastTime = steps === 5 ? time : lastTime + steps * STEP * 1000;
-    if (calm && steps > 0) steps = 300; // skip straight to the end of the movement
+    if (calm && steps > 0) steps = 300;
     for (let i = 0; i < steps; i++) scene.step();
     scene.draw();
     requestAnimationFrame(frame);
@@ -288,6 +297,14 @@
     scene.swap();
     refresh();
   });
+  if (resetButton) {
+    resetButton.addEventListener("click", () => {
+      if (scene.reset) {
+        scene.reset();
+        refresh();
+      }
+    });
+  }
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (!visible || running) return;

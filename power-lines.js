@@ -1,32 +1,28 @@
-// The moving picture of a power line and a home wire.
-// Both deliver the same energy. The power line uses 5 times the voltage,
-// so it needs only a fifth of the current. The slider changes that voltage.
+// Reality-first comparison of a high-voltage power line and a 230 V home wire.
+// Both deliver the same power (2,300 W) through wires of the same 1 ohm resistance.
+// Higher voltage means lower current, slower electron drift, fewer collisions per
+// second, and drastically lower I^2 * R heat loss.
 (() => {
   const box = document.getElementById("power-demo");
-  const viewButton = document.getElementById("power-view");
+  if (!box) return;
   const playButton = document.getElementById("power-play");
   const caption = document.getElementById("power-caption");
-
   const slider = document.getElementById("line-volts");
 
   const HEIGHT = 130;
-  const POWER = 2300; // watts, the same in both wires
+  const POWER = 2300; // watts delivered by both lines
   const HOME_VOLTS = 230;
   const HOME_AMPS = 10;
-  const VEHICLE_SPEED = 55; // pixels per second
-  const BOX_GAP = 54; // road space for each energy box, the same on both roads
-  const ELECTRON_SPEED = 5; // pixels per second for each amp
+  const ELECTRON_SPEED = 5.5; // pixels per second per amp
 
-  // "boxes" is the energy each electron or vehicle carries. One box is 230 V.
   const lanes = ["grid", "home"].map((id) => {
     const canvas = document.getElementById(id + "-road");
     return {
       id,
       canvas,
       ctx: canvas.getContext("2d"),
-      boxes: 1,
+      volts: HOME_VOLTS,
       amps: HOME_AMPS,
-      delivered: 0,
       width: 0,
       ions: [],
       electrons: [],
@@ -35,8 +31,6 @@
   const grid = lanes[0];
 
   let colors = {};
-  let view = "electrons";
-  let distance = 0;
   let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
   let visible = false;
   let running = false;
@@ -44,7 +38,7 @@
 
   function readColors() {
     const style = getComputedStyle(document.documentElement);
-    for (const name of ["page", "ink", "soft", "copper", "glow", "unlit", "water"]) {
+    for (const name of ["page", "ink", "soft", "copper", "glow"]) {
       colors[name] = style.getPropertyValue("--" + name).trim();
     }
   }
@@ -69,143 +63,86 @@
     }));
   }
 
-  function rect(ctx, x, y, w, h, fill, stroke) {
-    ctx.fillStyle = fill;
-    ctx.fillRect(x, y, w, h);
-    if (stroke) {
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(x, y, w, h);
-    }
-  }
-
   function circle(ctx, x, y, radius, fill, stroke) {
     ctx.beginPath();
     ctx.arc(x, y, radius, 0, Math.PI * 2);
-    if (fill) {
-      ctx.fillStyle = fill;
-      ctx.fill();
-    }
+    ctx.fillStyle = fill;
+    ctx.fill();
     if (stroke) {
       ctx.strokeStyle = stroke;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.8;
       ctx.stroke();
     }
   }
 
-  const energyBox = (ctx, x, y, size) => rect(ctx, x, y, size, size, colors.water, colors.soft);
-
-  // Vehicles are drawn with their front at x.
-  function drawVan(ctx, x, boxes) {
+  function sign(ctx, x, y, size, plus, color) {
     ctx.beginPath();
-    ctx.moveTo(x - 72, 46);
-    ctx.lineTo(x - 22, 46);
-    ctx.lineTo(x - 22, 58);
-    ctx.lineTo(x - 9, 58);
-    ctx.lineTo(x, 73);
-    ctx.lineTo(x, 90);
-    ctx.lineTo(x - 72, 90);
-    ctx.closePath();
-    ctx.fillStyle = colors.page;
-    ctx.fill();
-    ctx.strokeStyle = colors.soft;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    const places = [[0, 1], [1, 1], [2, 1], [0, 0], [1, 0]];
-    for (const [column, row] of places.slice(0, boxes)) {
-      energyBox(ctx, x - 68 + column * 15, 54 + row * 16, 12);
+    ctx.moveTo(x - size, y);
+    ctx.lineTo(x + size, y);
+    if (plus) {
+      ctx.moveTo(x, y - size);
+      ctx.lineTo(x, y + size);
     }
-    circle(ctx, x - 58, 92, 7, colors.ink);
-    circle(ctx, x - 14, 92, 7, colors.ink);
-  }
-
-  function drawBike(ctx, x) {
-    circle(ctx, x - 32, 88, 8, null, colors.ink);
-    circle(ctx, x - 8, 88, 8, null, colors.ink);
-    ctx.beginPath();
-    ctx.moveTo(x - 32, 88);
-    ctx.lineTo(x - 25, 74);
-    ctx.lineTo(x - 12, 74);
-    ctx.lineTo(x - 20, 88);
-    ctx.lineTo(x - 32, 88);
-    ctx.moveTo(x - 8, 88);
-    ctx.lineTo(x - 13, 68);
-    ctx.lineTo(x - 7, 66);
-    ctx.strokeStyle = colors.ink;
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.2;
     ctx.stroke();
-    energyBox(ctx, x - 38, 58, 12);
-  }
-
-  function drawRoad(lane) {
-    const { ctx, width, boxes } = lane;
-    rect(ctx, 0, 0, width, HEIGHT, colors.unlit);
-    const gap = boxes * BOX_GAP;
-    const drawVehicle = boxes === 1 ? drawBike : drawVan;
-    // Each vehicle's front reaches the right edge just as its boxes are counted.
-    for (let x = width + (distance % gap); x > -80; x -= gap) {
-      if (x < width + 80) drawVehicle(ctx, x, boxes);
-    }
   }
 
   function drawWire(lane, time) {
-    const { ctx, width, boxes, amps } = lane;
-    const heat = (amps / HOME_AMPS) ** 2;
-    rect(ctx, 0, 0, width, HEIGHT, colors.page);
+    const { ctx, width, amps } = lane;
+    const heat = (amps / HOME_AMPS) ** 2; // normalized 0..1 relative to 100 W
+
+    ctx.fillStyle = colors.page;
+    ctx.fillRect(0, 0, width, HEIGHT);
+
+    // Fixed positive ions (copper) vibrate more as wire heat rises
     lane.ions.forEach((ion, i) => {
-      // Hotter ions shake more, but they never leave their place.
-      const shake = 3 * heat;
+      const shake = 2.8 * heat;
       const x = ion.x + shake * Math.sin(time * 31 + i * 2.1);
       const y = ion.y + shake * Math.cos(time * 37 + i * 3.7);
       if (ion.flash > 0) {
-        ctx.globalAlpha = ion.flash * (0.1 + 0.8 * heat);
+        ctx.globalAlpha = ion.flash * (0.2 + 0.7 * heat);
         circle(ctx, x, y, 21, colors.glow);
         ctx.globalAlpha = 1;
       }
       circle(ctx, x, y, 13, colors.copper);
-      rect(ctx, x - 6, y - 1.25, 12, 2.5, colors.page);
-      rect(ctx, x - 1.25, y - 6, 2.5, 12, colors.page);
+      sign(ctx, x, y, 6, true, colors.page);
     });
+
+    // Free electrons (dark ink) drifting left to right (− to +)
     for (const electron of lane.electrons) {
       const x = electron.x + 2 * Math.sin(electron.phase * 13);
-      const y = 72 + 8 * Math.sin(electron.phase * 1.7) + 2 * Math.cos(electron.phase * 11);
-      for (let box = 0; box < boxes; box++) {
-        energyBox(ctx, x - 4 + (box - (boxes - 1) / 2) * 9, y - 18, 8);
-      }
-      circle(ctx, x, y, 7, colors.glow, colors.copper);
-      rect(ctx, x - 3, y - 1, 6, 2, "#6b3215");
+      const y = 65 + 10 * Math.sin(electron.phase * 1.7) + 2 * Math.cos(electron.phase * 11);
+      circle(ctx, x, y, 7, colors.ink, colors.page);
+      sign(ctx, x, y, 3, false, colors.page);
     }
+
+    // Terminal caps on both ends (− left, + right) matching Lesson 3
+    ctx.fillStyle = colors.ink;
+    ctx.fillRect(0, 0, 18, HEIGHT);
+    ctx.fillStyle = colors.copper;
+    ctx.fillRect(width - 18, 0, 18, HEIGHT);
+    sign(ctx, 9, HEIGHT / 2, 4.5, false, colors.page);
+    sign(ctx, width - 9, HEIGHT / 2, 4.5, true, colors.page);
   }
 
   function moveElectrons(lane, seconds) {
-    for (const ion of lane.ions) ion.flash = Math.max(0, ion.flash - seconds * 3);
+    // Collision rate scales realistically with current so more current = more heat flashes
+    const collisionRate = 0.7 * lane.amps;
+    for (const ion of lane.ions) ion.flash = Math.max(0, ion.flash - seconds * 3.2);
     for (const electron of lane.electrons) {
       electron.phase += seconds;
       electron.x += ELECTRON_SPEED * lane.amps * seconds;
-      if (electron.x > lane.width) {
-        electron.x -= lane.width;
-        lane.delivered += lane.boxes;
-      }
-      if (Math.random() < seconds * 2) {
-        const near = lane.ions.filter((ion) => Math.abs(ion.x - electron.x) < 34);
+      if (electron.x > lane.width) electron.x -= lane.width;
+      if (Math.random() < seconds * collisionRate) {
+        const near = lane.ions.filter((ion) => Math.abs(ion.x - electron.x) < 36);
         if (near.length) near[Math.floor(Math.random() * near.length)].flash = 1;
       }
     }
   }
 
-  function moveVehicles(seconds) {
-    distance += VEHICLE_SPEED * seconds;
-    for (const lane of lanes) {
-      lane.delivered = Math.floor(distance / (lane.boxes * BOX_GAP)) * lane.boxes;
-    }
-  }
-
   function draw() {
-    for (const lane of lanes) {
-      if (view === "vehicles") drawRoad(lane);
-      else drawWire(lane, lastTime / 1000);
-      document.getElementById(lane.id + "-delivered").textContent = lane.delivered;
-    }
+    for (const lane of lanes) drawWire(lane, lastTime / 1000);
   }
 
   function frame(time) {
@@ -215,8 +152,7 @@
     }
     const seconds = Math.min(0.05, (time - lastTime) / 1000);
     lastTime = time;
-    if (view === "vehicles") moveVehicles(seconds);
-    else for (const lane of lanes) moveElectrons(lane, seconds);
+    for (const lane of lanes) moveElectrons(lane, seconds);
     draw();
     requestAnimationFrame(frame);
   }
@@ -228,50 +164,46 @@
     requestAnimationFrame(frame);
   }
 
-  function restartCount() {
-    distance = 0;
-    for (const lane of lanes) lane.delivered = 0;
-  }
-
   const format = (number) => number.toLocaleString("en-IN", { maximumFractionDigits: 1 });
 
   function updateText() {
-    const boxes = grid.boxes;
-    const heat = grid.amps ** 2; // watts lost in a 1 ohm wire: current x current x 1
+    const ratio = grid.volts / HOME_VOLTS;
+    const heat = grid.amps ** 2; // P_loss = I^2 * R for R = 1 ohm
     const equals = Number.isInteger(grid.amps * 10) ? "=" : "≈";
+
     document.getElementById("grid-sums").textContent =
-      `${format(boxes * HOME_VOLTS)} V × ${format(grid.amps)} A ${equals} ${format(POWER)} W`;
-    document.getElementById("line-volts-value").textContent = format(boxes * HOME_VOLTS) + " V";
+      `${format(grid.volts)} V × ${format(grid.amps)} A ${equals} ${format(POWER)} W`;
+    document.getElementById("line-volts-value").textContent = format(grid.volts) + " V";
     document.getElementById("grid-heat").textContent = format(heat) + " W";
     document.getElementById("grid-heat-bar").style.width = heat + "%";
-
-    const who = view === "electrons" ? "electron" : "vehicle";
-    const start = `The blue boxes are energy. On the power line, each ${who} carries ${boxes}. At home, each one carries 1.`;
-    if (boxes === 1) {
-      caption.textContent = `${start} The voltage is the same, so the current and the wasted heat are the same too.`;
-    } else if (view === "electrons") {
-      caption.textContent = `${start} So the home electrons must drift ${boxes} times faster to deliver the same energy. They hit the ions harder, and that wastes more heat.`;
-    } else {
-      caption.textContent = `${start} So the home road needs ${boxes} times as many vehicles to deliver the same energy.`;
+    const ratioEl = document.getElementById("grid-heat-ratio");
+    if (ratioEl) {
+      ratioEl.textContent = ratio === 1 ? "(same as home wire)" : `(${ratio * ratio}× less than home wire)`;
     }
-    viewButton.textContent = view === "electrons" ? "Show vans and bikes" : "Show electrons";
+
+    const driftEl = document.getElementById("grid-drift");
+    if (driftEl) {
+      driftEl.textContent = ratio === 1 ? "Same speed as home wire" : `${ratio}× slower than home wire`;
+    }
+
+    if (ratio === 1) {
+      caption.textContent =
+        "Same voltage means the same current (10 A) and the same I²R heat loss (100 W) in both 1 Ω wires.";
+    } else {
+      caption.textContent =
+        `With ${ratio}× higher voltage, the power line needs only 1/${ratio} of the current (${format(grid.amps)} A). ` +
+        `Because wire heating follows I²R, heat loss drops by ${ratio * ratio}× (from 100 W down to ${format(heat)} W).`;
+    }
     playButton.textContent = playing ? "Pause" : "Play";
   }
 
   function readSlider() {
-    grid.boxes = Number(slider.value) / HOME_VOLTS;
-    grid.amps = HOME_AMPS / grid.boxes;
+    grid.volts = Number(slider.value);
+    grid.amps = POWER / grid.volts;
   }
 
   slider.addEventListener("input", () => {
     readSlider();
-    restartCount();
-    updateText();
-    draw();
-  });
-  viewButton.addEventListener("click", () => {
-    view = view === "vehicles" ? "electrons" : "vehicles";
-    restartCount();
     updateText();
     draw();
   });

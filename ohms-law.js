@@ -1,19 +1,20 @@
-// The moving picture in "Ohm's law in real life".
-// Each electron speeds up because of the push, then loses that speed when it
-// bumps into an ion. More volts: harder push. More ohms: more bumps.
-// On average that makes the drift speed follow volts / ohms, like real current.
+// Drude-model picture of Ohm's law inside a resistive wire or resistor.
+// The electric field accelerates free electrons; collisions with fixed ions
+// reset their drift velocity and transfer energy to the lattice as heat.
 (() => {
   const box = document.getElementById("wire-demo");
+  if (!box) return;
   const canvas = box.querySelector("canvas");
   const ctx = canvas.getContext("2d");
   const voltsInput = document.getElementById("volts");
   const ohmsInput = document.getElementById("ohms");
-  const button = box.querySelector("button");
+  const button = document.getElementById("wire-play") || box.querySelector("button");
+  const resetButton = document.getElementById("wire-reset");
 
   const HEIGHT = 220;
-  const WIRE_TOP = 44;
-  const END = 30; // width of the battery ends
-  const SPEED = 25; // pixels per second for each amp
+  const WIRE_TOP = 46;
+  const END = 30; // width of the terminal caps
+  const SPEED = 25; // pixels per second per amp
   const ION_RADIUS = 13;
   const ELECTRON_RADIUS = 7;
 
@@ -33,7 +34,7 @@
 
   function readColors() {
     const style = getComputedStyle(document.documentElement);
-    for (const name of ["page", "ink", "soft", "copper", "glow"]) {
+    for (const name of ["page", "ink", "soft", "copper", "glow", "electric"]) {
       colors[name] = style.getPropertyValue("--" + name).trim();
     }
   }
@@ -76,7 +77,7 @@
         electron.drift = 0;
       }
       if (electron.x > width - END) {
-        // One leaves at the + end, and one comes in at the − end.
+        // Electron exits at the + terminal; another enters at the − terminal.
         electron.x = END;
         electron.y = randomY();
       }
@@ -85,7 +86,7 @@
 
   function flashNearestIon(electron) {
     for (const ion of ions) {
-      if (Math.hypot(ion.x - electron.x, ion.y - electron.y) < 32) ion.flash = 1;
+      if (Math.hypot(ion.x - electron.x, ion.y - electron.y) < 34) ion.flash = 1;
     }
   }
 
@@ -110,58 +111,67 @@
       ctx.lineTo(x, y + size);
     }
     ctx.strokeStyle = color;
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 2.4;
     ctx.stroke();
   }
 
-  function drawPushArrow() {
+  function drawFieldArrow() {
     ctx.fillStyle = colors.ink;
-    ctx.font = "16px system-ui, sans-serif";
+    ctx.font = "13.5px system-ui, sans-serif";
     ctx.textBaseline = "middle";
-    ctx.fillText(volts > 0 ? "Push" : "No push", END, 20);
-    if (volts === 0) return;
-    const start = END + 46;
-    const end = start + 14 + ((width - END - start - 14) * volts) / Number(voltsInput.max);
-    ctx.strokeStyle = ctx.fillStyle = colors.copper;
+    if (volts === 0) {
+      ctx.fillText("No voltage (no electric field)", END, 23);
+      return;
+    }
+    ctx.fillText("← E-field (+ to −)  ·  e⁻ drift →", END, 13);
+    // Conventional electric field points + to − (right to left); electrons drift − to +.
+    const right = width - END;
+    const maxLen = Math.max(40, right - END - 8);
+    const len = 24 + ((maxLen - 24) * volts) / Number(voltsInput.max);
+    const left = right - len;
+    ctx.strokeStyle = ctx.fillStyle = colors.electric;
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.moveTo(start, 20);
-    ctx.lineTo(end - 10, 20);
+    ctx.moveTo(right, 32);
+    ctx.lineTo(left + 10, 32);
     ctx.stroke();
     ctx.beginPath();
-    ctx.moveTo(end - 12, 11);
-    ctx.lineTo(end, 20);
-    ctx.lineTo(end - 12, 29);
+    ctx.moveTo(left + 12, 24);
+    ctx.lineTo(left, 32);
+    ctx.lineTo(left + 12, 40);
     ctx.fill();
   }
 
   function draw() {
     ctx.clearRect(0, 0, width, HEIGHT);
-    drawPushArrow();
+    drawFieldArrow();
 
     ctx.fillStyle = colors.page;
     ctx.fillRect(0, WIRE_TOP, width, HEIGHT - WIRE_TOP);
 
+    // Fixed positive ions (copper) and heat flashes (yellow)
     for (const ion of ions) {
       if (ion.flash > 0) {
-        ctx.globalAlpha = ion.flash * 0.7;
-        circle(ion.x, ion.y, ION_RADIUS + 8, colors.glow);
+        ctx.globalAlpha = ion.flash * 0.72;
+        circle(ion.x, ion.y, ION_RADIUS + 9, colors.glow);
         ctx.globalAlpha = 1;
       }
       circle(ion.x, ion.y, ION_RADIUS, colors.copper);
       sign(ion.x, ion.y, 6, true, colors.page);
     }
 
+    // Free electrons (dark ink)
     for (const { x, y, phase } of electrons) {
       const jiggleX = 4 * Math.sin(phase * 9) + 3 * Math.sin(phase * 14.3);
       const jiggleY = 4 * Math.cos(phase * 11) + 3 * Math.sin(phase * 7.7);
-      circle(x + jiggleX, y + jiggleY, ELECTRON_RADIUS, colors.glow, colors.copper);
-      sign(x + jiggleX, y + jiggleY, 3, false, "#6b3215");
+      circle(x + jiggleX, y + jiggleY, ELECTRON_RADIUS, colors.ink, colors.page);
+      sign(x + jiggleX, y + jiggleY, 3, false, colors.page);
     }
 
-    // The battery ends go on top, so electrons slide in and out behind them.
+    // Terminal caps on top so electrons slide in/out behind them
     ctx.fillStyle = colors.ink;
     ctx.fillRect(0, WIRE_TOP, END - 8, HEIGHT - WIRE_TOP);
+    ctx.fillStyle = colors.copper;
     ctx.fillRect(width - END + 8, WIRE_TOP, END - 8, HEIGHT - WIRE_TOP);
     const middle = (WIRE_TOP + HEIGHT) / 2;
     sign((END - 8) / 2, middle, 6, false, colors.page);
@@ -189,12 +199,20 @@
   function updateNumbers() {
     volts = Number(voltsInput.value);
     ohms = Number(ohmsInput.value);
-    const amps = Number((volts / ohms).toFixed(2));
-    const exact = Math.abs(amps - volts / ohms) < 1e-9;
+    const rawAmps = volts / ohms;
+    const amps = Number(rawAmps.toFixed(2));
+    const exact = Math.abs(amps - rawAmps) < 1e-9;
+    const watts = Number((volts * rawAmps).toFixed(1));
+    const exactW = Math.abs(watts - volts * rawAmps) < 1e-9;
+
     document.getElementById("volts-value").textContent = volts + " V";
     document.getElementById("ohms-value").textContent = ohms + " Ω";
     document.getElementById("amps-value").textContent =
       `${volts} V ÷ ${ohms} Ω ${exact ? "=" : "≈"} ${amps} A`;
+    const wattsOut = document.getElementById("watts-value");
+    if (wattsOut) {
+      wattsOut.textContent = `${volts} V × ${amps} A ${exact && exactW ? "=" : "≈"} ${watts} W`;
+    }
     draw();
   }
 
@@ -207,6 +225,14 @@
     updateButton();
     start();
   });
+  if (resetButton) {
+    resetButton.addEventListener("click", () => {
+      voltsInput.value = 6;
+      ohmsInput.value = 3;
+      layout();
+      updateNumbers();
+    });
+  }
   voltsInput.addEventListener("input", updateNumbers);
   ohmsInput.addEventListener("input", updateNumbers);
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
@@ -221,7 +247,7 @@
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     start();
-  }).observe(canvas);
+  }).observe(box);
 
   readColors();
   layout();
